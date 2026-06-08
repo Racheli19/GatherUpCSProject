@@ -9,7 +9,7 @@ namespace GatherUp.core.DO
 {
     public record ReceiptDetails :IEntity
     {
-        public int Id { get; set; }
+        public int Id { get; init; }
         public decimal Amount { get; init; }
         public DateTime Date { get; init; }
 
