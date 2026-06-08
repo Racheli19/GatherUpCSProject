@@ -4,14 +4,22 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Serialization; 
 
 namespace GatherUp.core.DO
 {
-    public class Person: IEntity
+    public class Person : IEntity
     {
-        public required int Id { get; set; }
-        public required string Name { get; init; }
-        public required string Email { get; init; }
+        [XmlAttribute("id")]
+        public int Id { get; set; }
+
+        public string Name { get; set; }
+
+        public string Email { get; set; }
+
+        public Person()
+        {
+        }
 
     }
 }

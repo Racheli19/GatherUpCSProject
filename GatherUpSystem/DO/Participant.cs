@@ -12,5 +12,9 @@ namespace GatherUp.core.DO
         public bool HasPaid { get; set; }
         public decimal AmountContributed { get; set; }
         public MailingPreferences MailingPreferences { get; set; }
+
+        public Participant() 
+        {
+        }
     }
 }

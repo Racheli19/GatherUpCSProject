@@ -4,17 +4,22 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Serialization;
 
 namespace GatherUp.core.DO
 {
     public class VendorAllocation :IEntity
     {
-       public int Id { get; set; }
+        [XmlAttribute("id")]
+        public int Id { get; set; }
         public string Name { get; set; }
         public decimal AmountOwed { get; set; }
         public bool HasReceipt { get; set; }
-        public List<ReceiptDetails> Receipts { get;  set; } = new();
-
+        public List<ReceiptDetails> Receipts { get; set; }
+        public VendorAllocation()
+        {
+            Receipts = new List<ReceiptDetails>();
+        }
         public void AddReceipt(ReceiptDetails receipt)
         {
             Receipts.Add(receipt);
