@@ -2,12 +2,17 @@
 using GatherUp.core.Interfaces;
 using GatherUp.Infrastructure.Data;
 using GatherUp.Infrastructure.Memory;
+using GatherUp.Infrastructure.XML;
 
 namespace GatherUp.Tests
 {
     internal class Program
     {
         static void Main(string[] args)
+        {
+            InitXml("XML/");
+        }
+        static void InitMemory()
         {
             IRepository<Event> eventRepo = new MemoryRepository<Event>();
             IRepository<VendorAllocation> vendorRepo = new MemoryRepository<VendorAllocation>();
@@ -27,6 +32,45 @@ namespace GatherUp.Tests
             Console.WriteLine("\n--- כל המשתתפים ---");
             foreach (var p in participantRepo.GetAll())
                 Console.WriteLine($"Id={p.Id} | {p.Name} | {p.Email} | מגיע: {p.IsAttending?.ToString() ?? "טרם השיב"} | שילם: {p.HasPaid}");
+        }
+
+        static void InitXml(string basePath)
+        {
+            Directory.CreateDirectory(basePath);
+
+            IRepository<Event> eventRepo = new XmlRepository<Event>(basePath);
+            IRepository<VendorAllocation> vendorRepo = new XmlRepository<VendorAllocation>(basePath);
+            IRepository<Poll> pollRepo = new XmlRepository<Poll>(basePath);
+            IRepository<Participant> participantRepo = new XmlRepository<Participant>(basePath);
+            ReceiptXmlRepository receiptRepo = new ReceiptXmlRepository(basePath);
+
+            Initialize.Init(eventRepo, vendorRepo, pollRepo, participantRepo, receiptRepo);
+
+            participantRepo.Add(new Participant { Id = 10, Name = "Rina Shapiro", Email = "rina@example.com", IsAttending = true, HasPaid = false, AmountContributed = 0, MailingPreferences = MailingPreferences.ChangesEventDetails });
+            participantRepo.Add(new Participant { Id = 11, Name = "Benny Katz", Email = "benny@example.com", IsAttending = null, HasPaid = false, AmountContributed = 0, MailingPreferences = MailingPreferences.ManagerMessages });
+            participantRepo.Add(new Participant { Id = 12, Name = "Shira Peretz", Email = "shira@example.com", IsAttending = false, HasPaid = false, AmountContributed = 0, MailingPreferences = MailingPreferences.newSurveys });
+
+            var poll = pollRepo.GetById(1);
+            poll.Questions.Add(new PollQuestion<string> { Id = 99, QuestionText = "What food do you prefer?", Options = new List<string> { "Meat", "Fish", "Vegan" }, Votes = new Dictionary<int, string>() });
+            pollRepo.Update(poll);
+
+            poll.Questions[0].Votes[1] = poll.Questions[0].Options[1];
+            pollRepo.Update(poll);
+
+            Console.WriteLine("\n--- כל המשתתפים ---");
+            foreach (var p in participantRepo.GetAll())
+                Console.WriteLine($"Id={p.Id} | {p.Name} | {p.Email} | מגיע: {p.IsAttending?.ToString() ?? "טרם השיב"} | שילם: {p.HasPaid}");
+
+            receiptRepo.Add(new ReceiptDetails { Id = 1, Amount = 500, Date = DateTime.Now, FilePath = "test_receipt.pdf" });
+
+            try
+            {
+                receiptRepo.Update(new ReceiptDetails { Id = 1, Amount = 999, Date = DateTime.Now, FilePath = "" });
+            }
+            catch (NotSupportedException ex)
+            {
+                Console.WriteLine($"שגיאה צפויה: {ex.Message}");
+            }
         }
     }
 }
