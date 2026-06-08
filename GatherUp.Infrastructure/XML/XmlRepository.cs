@@ -8,21 +8,24 @@ using System.Xml.Serialization;
 
 namespace GatherUp.Infrastructure.XML
 {
-    public class XmlRepository<T> : IRepository<T> where T : class, IEntity
+    public class XmlRepository<T> : IRepository<T> where T : class, IEntity, new()
     {
         protected readonly string xmlfilePath;
         public XmlRepository(string basePath)
         {
             xmlfilePath = Path.Combine(basePath, $"{typeof(T).Name}s.xml");
+            if (!File.Exists(xmlfilePath))
+                XMLSerializer.SaveToFile<List<T>>(xmlfilePath, new List<T>());
         }
 
+
         public virtual void Add(T entity){
-            var list = XMLSerializer.Load<T>(xmlfilePath);
+            var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
             list.Add(entity);
-            XMLSerializer.Save<T>(xmlfilePath, list);
+            XMLSerializer.SaveToFile<List<T>>(xmlfilePath, list);
         }
         public virtual T GetById(int id) {
-            var list = XMLSerializer.Load<T>(xmlfilePath);
+            var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
             T item = list.FirstOrDefault(x => x.Id == id);
             return item;
 
@@ -32,30 +35,32 @@ namespace GatherUp.Infrastructure.XML
         //in order to fill all interface requirements.
         public virtual IEnumerable<T> GetAll()
         {
-            var list = XMLSerializer.Load<T>(xmlfilePath);
+            var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
             return list;
 
         }
         public virtual void Update(T entity){
-            var list = XMLSerializer.Load<T>(xmlfilePath);
+            var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
             int index = list.FindIndex(x => x.Id == entity.Id);
 
             if (index != -1)
             {
                 list[index] = entity;
             }
-            XMLSerializer.Save<T>(xmlfilePath, list);
+            XMLSerializer.SaveToFile<List<T>>(xmlfilePath, list);
+
 
         }
         public virtual void Delete(int id)
         {
-            var list = XMLSerializer.Load<T>(xmlfilePath);
+            var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
             T item = list.FirstOrDefault(x => x.Id == id);
 
             if (item != null)
             {
                 list.Remove(item);
-                XMLSerializer.Save<T>(xmlfilePath, list);
+                XMLSerializer.SaveToFile<List<T>>(xmlfilePath, list);
+
 
             }
         }

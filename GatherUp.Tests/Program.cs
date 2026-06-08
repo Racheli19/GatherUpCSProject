@@ -8,11 +8,11 @@ namespace GatherUp.Tests
 {
     internal class Program
     {
-        //!!!
         static void Main(string[] args)
         {
             InitXml("XML/");
         }
+
         static void InitMemory()
         {
             IRepository<Event> eventRepo = new MemoryRepository<Event>();
@@ -52,10 +52,14 @@ namespace GatherUp.Tests
             participantRepo.Add(new Participant { Id = 12, Name = "Shira Peretz", Email = "shira@example.com", IsAttending = false, HasPaid = false, AmountContributed = 0, MailingPreferences = MailingPreferences.newSurveys });
 
             var poll = pollRepo.GetById(1);
-            poll.Questions.Add(new PollQuestion<string> { Id = 99, QuestionText = "What food do you prefer?", Options = new List<string> { "Meat", "Fish", "Vegan" }, Votes = new Dictionary<int, string>() });
+            poll.Questions.Add(new PollQuestion<string> { Id = 99, QuestionText = "What food do you prefer?", Options = new List<string> { "Meat", "Fish", "Vegan" }, Votes = new List<PollQuestion<string>.Vote>() });
             pollRepo.Update(poll);
 
-            poll.Questions[0].Votes[1] = poll.Questions[0].Options[1];
+            var existing = poll.Questions[0].Votes.FirstOrDefault(v => v.ParticipantId == 1);
+            if (existing != null)
+                existing.Choice = poll.Questions[0].Options[1];
+            else
+                poll.Questions[0].Votes.Add(new PollQuestion<string>.Vote { ParticipantId = 1, Choice = poll.Questions[0].Options[1] });
             pollRepo.Update(poll);
 
             Console.WriteLine("\n--- כל המשתתפים ---");
