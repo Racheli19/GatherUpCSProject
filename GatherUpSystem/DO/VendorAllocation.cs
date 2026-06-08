@@ -13,7 +13,7 @@ namespace GatherUp.core.DO
         public string Name { get; set; }
         public decimal AmountOwed { get; set; }
         public bool HasReceipt { get; set; }
-        public List<ReceiptDetails> Receipts { get;  set=>{ }; } = new();
+        public List<ReceiptDetails> Receipts { get;  set; } = new();
 
         public void AddReceipt(ReceiptDetails receipt)
         {

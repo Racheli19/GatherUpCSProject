@@ -15,6 +15,7 @@ namespace GatherUp.core.DO
         public string Location { get; set; }
         public decimal Price { get; set; }
         public List<int> ParticipantIds { get; set; }
+
         public int ManagerId { get; set; }
         public int HostId { get; set; }
         public List<int> SupplierIds { get; set; }
