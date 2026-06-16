@@ -61,19 +61,32 @@ namespace GatherUp.BL.services
             _notifier.RaisePollAnswered(participantId);
         }
 
-        public Dictionary<int, Dictionary<string, double>> GetPollResults(int pollId)
+
+        // PollQuestionResult is a result object used by the BL layer.
+        // It was created to return poll analysis data (percentages and winning option)
+        // in a clear and structured format.
+        // Since it is not a core domain entity stored in the system, but rather a
+        // calculated result produced by the business logic, it belongs in the BL layer
+        // and not in the Core layer.
+        public List<PollQuestionResult> GetPollResults(int pollId)
         {
             var poll = _pollRepo.GetById(pollId);
 
-            return poll.Questions.ToDictionary(
-                q => q.Id,
-                q => q.Options.ToDictionary(
+            return poll.Questions.Select(q =>
+            {
+                var percentages = q.Options.ToDictionary(
                     option => option,
                     option => q.Votes.Count == 0 ? 0.0 :
                         (double)q.Votes.Count(v => v.Choice == option) / q.Votes.Count * 100
-                )
-            );
+                );
+
+                var winner = q.Votes.Count == 0 ? "אין הצבעות" :
+                    percentages.MaxBy(x => x.Value).Key;
+
+                return new PollQuestionResult(q.Id, q.QuestionText, percentages, winner);
+            }).ToList();
         }
+
 
 
     }
