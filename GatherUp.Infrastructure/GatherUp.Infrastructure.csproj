@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MailKit" Version="4.17.0" />
+    <PackageReference Include="Mailkit" Version="4.17.0" />
   </ItemGroup>
 
   <ItemGroup>
