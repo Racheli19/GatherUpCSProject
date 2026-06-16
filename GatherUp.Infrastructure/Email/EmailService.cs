@@ -2,7 +2,6 @@
 using MailKit.Net.Smtp;
 using MimeKit;
 using GatherUp.core.Interfaces;
-using System.Net.Mail;
 
 namespace GatherUp.Infrastructure.Email
 {
