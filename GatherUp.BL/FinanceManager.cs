@@ -1,8 +1,5 @@
 using GatherUp.core.DO;
 using GatherUp.core.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace GatherUp.BL
 {
@@ -36,7 +33,7 @@ namespace GatherUp.BL
             _emailService = emailService;
             _notifier = notifier;
 
-            // מאזינה ל-OnPaymentMade - כשמתבצע תשלום, בודקים אם המנהל ביקש מייל
+            // מאזינה ל-OnPaymentMade - כשמתבצע תשלום, שולחים מייל למנהל
             _notifier.OnPaymentMade += OnPaymentMadeHandler;
         }
 
@@ -52,7 +49,7 @@ namespace GatherUp.BL
             participant.AmountContributed = amount;
             _participantRepo.Update(participant);
 
-            // מפעיל event - המנהל יקבל מייל דרך ה-handler במידה וביקש
+            // מפעיל event - המנהל יקבל מייל דרך ה-handler
             _notifier.RaisePaymentMade(participantId);
         }
 
@@ -159,7 +156,7 @@ namespace GatherUp.BL
         }
 
         // Handler פנימי - נקרא כשמתבצע תשלום
-        // שולח מייל למנהל האירוע רק במידה והוא ביקש זאת בהעדפות הדיוור שלו
+        // שולח מייל למנהל האירוע
         private void OnPaymentMadeHandler(int participantId)
         {
             var participant = _participantRepo.GetById(participantId);
@@ -171,15 +168,11 @@ namespace GatherUp.BL
             if (ev == null) return;
 
             var manager = _participantRepo.GetById(ev.ManagerId);
-
-            // תיקון: בדיקה באמצעות HasFlag שהמנהל אכן ביקש לקבל עדכוני תשלומים
-            if (manager != null && manager.MailingPreferences.HasFlag(MailingPreferences.PaymentUpdates))
-            {
+            if (manager != null)
                 _emailService.SendEmail(
                     manager.Email,
                     $"Payment Received - {ev.Name}",
                     $"{participant.Name} has paid {participant.AmountContributed:C} for {ev.Name}.");
-            }
         }
 
         // מתודות פנימיות עזר לסיכום פיננסי

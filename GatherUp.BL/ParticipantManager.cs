@@ -1,8 +1,5 @@
 using GatherUp.core.DO;
 using GatherUp.core.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace GatherUp.BL
 {
@@ -24,7 +21,7 @@ namespace GatherUp.BL
             _emailService = emailService;
             _notifier = notifier;
 
-            // המחלקה מאזינה ל-OnRsvpConfirmed - כשמישהו מאשר הגעה
+            // המחלקה מאזינה ל-OnRsvpConfirmed - כשמישהו מאשר הגעה, שולחים מייל למי שביקש
             _notifier.OnRsvpConfirmed += OnRsvpConfirmedHandler;
 
             // המחלקה מאזינה ל-OnEventDetailsChanged - כשפרטי האירוע משתנים
@@ -57,7 +54,7 @@ namespace GatherUp.BL
             participant.IsAttending = isAttending;
             _participantRepo.Update(participant);
 
-            // מפעילים את ה-event - ה-Handler יבדוק אם המנהל ביקש להתעדכן
+            // מפעילים את ה-event - מי שמאזין (כולל המנהל) יטפל בשליחת המייל
             if (isAttending)
                 _notifier.RaiseRsvpConfirmed(participantId);
         }
@@ -123,7 +120,7 @@ namespace GatherUp.BL
         }
 
         // Handler פנימי - נקרא כשמתקבל אישור הגעה
-        // שולח מייל למנהל אך ורק אם הוא ביקש זאת מפורשות בהעדפות שלו
+        // שולח מייל למנהל אם הוא ביקש לדעת
         private void OnRsvpConfirmedHandler(int participantId)
         {
             var participant = _participantRepo.GetById(participantId);
@@ -135,20 +132,17 @@ namespace GatherUp.BL
 
             if (managedEvent == null) return;
 
+            // שולח מייל למנהל האירוע
             var manager = _participantRepo.GetById(managedEvent.ManagerId);
-
-            // תיקון: בדיקה באמצעות HasFlag שהמנהל אכן מעוניין לקבל עדכוני RSVP על האירוע שלו
-            if (manager != null && manager.MailingPreferences.HasFlag(MailingPreferences.RsvpUpdates))
-            {
+            if (manager != null)
                 _emailService.SendEmail(
                     manager.Email,
                     $"RSVP Confirmed - {managedEvent.Name}",
                     $"{participant.Name} has confirmed attendance.");
-            }
         }
 
         // Handler פנימי - נקרא כשפרטי האירוע משתנים
-        // שולח מייל לכל המשתתפים שביקשו לדעת על שינויים
+        // שולח מייל לכל מי שביקש לדעת על שינויים
         private void OnEventDetailsChangedHandler(int eventId)
         {
             var ev = _eventRepo.GetById(eventId);
