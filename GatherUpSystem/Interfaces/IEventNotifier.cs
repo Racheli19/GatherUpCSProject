@@ -1,11 +1,16 @@
-﻿public interface IEventNotifier
+﻿namespace GatherUp.core.Interfaces
 {
-    event Action<int> OnRsvpConfirmed;
-    event Action<int> OnPaymentMade;
-    event Action<int> OnPollAnswered;
-    event Action<int> OnPollCreated;
-    event Action<int> OnEventDetailsChanged;
+    public interface IEventNotifier
+    {
+        event Action<int> OnRsvpConfirmed;
+        event Action<int> OnPaymentMade;
+        event Action<int> OnPollAnswered;
+        event Action<int> OnPollCreated;
+        event Action<int> OnEventDetailsChanged;
 
-    void RaisePollCreated(int pollId);
-    void RaisePollAnswered(int participantId);
+        void RaisePaymentMade(int participantId);
+        void RaiseRsvpConfirmed(int participantId);
+        void RaisePollCreated(int pollId);
+        void RaisePollAnswered(int participantId);
+    }
 }
