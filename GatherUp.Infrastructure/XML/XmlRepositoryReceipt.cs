@@ -33,7 +33,8 @@ namespace GatherUp.Infrastructure.XML
 
             string newFileName = $"receipt_{entity.Id}.pdf";
             string destinationPath = Path.Combine(_receiptsFolder, newFileName);
-            File.Copy(entity.FilePath, destinationPath);
+            if (!File.Exists(destinationPath))
+                File.Copy(entity.FilePath, destinationPath);
 
             newReceipt.Element("FilePath").Value = destinationPath;
 

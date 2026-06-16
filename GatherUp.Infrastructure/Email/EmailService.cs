@@ -12,6 +12,7 @@ namespace GatherUp.Infrastructure.Email
         private readonly string _senderEmail = "YOUR_GMAIL@gmail.com";
         private readonly string _appPassword = "YOUR_APP_PASSWORD";
 
+
         public void SendEmail(string to, string subject, string body)
         {
             try

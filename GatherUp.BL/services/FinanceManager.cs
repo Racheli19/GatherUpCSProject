@@ -1,7 +1,7 @@
 using GatherUp.core.DO;
 using GatherUp.core.Interfaces;
 
-namespace GatherUp.BL
+namespace GatherUp.BL.services
 {
     public record FinancialSummary(
         IEnumerable<Participant> PaidParticipants,

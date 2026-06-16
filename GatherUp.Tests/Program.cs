@@ -1,8 +1,13 @@
 ﻿using GatherUp.core.DO;
 using GatherUp.core.Interfaces;
+using GatherUp.Infrastructure;
 using GatherUp.Infrastructure.Data;
+using GatherUp.Infrastructure.Email;
 using GatherUp.Infrastructure.Memory;
 using GatherUp.Infrastructure.XML;
+using GatherUp.BL;
+using GatherUp.BL.services;
+
 
 namespace GatherUp.Tests
 {
@@ -37,6 +42,10 @@ namespace GatherUp.Tests
 
         static void InitXml(string basePath)
         {
+            //We added these lines that clean up the XML files
+            //before initialization so that there is no duplication of data.
+            if (Directory.Exists(basePath))
+                Directory.Delete(basePath, true);
             Directory.CreateDirectory(basePath);
 
             IRepository<Event> eventRepo = new XmlRepository<Event>(basePath);
@@ -47,35 +56,66 @@ namespace GatherUp.Tests
 
             Initialize.Init(eventRepo, vendorRepo, pollRepo, participantRepo, receiptRepo);
 
-            participantRepo.Add(new Participant { Id = 10, Name = "Rina Shapiro", Email = "rina@example.com", IsAttending = true, HasPaid = false, AmountContributed = 0, MailingPreferences = MailingPreferences.ChangesEventDetails });
-            participantRepo.Add(new Participant { Id = 11, Name = "Benny Katz", Email = "benny@example.com", IsAttending = null, HasPaid = false, AmountContributed = 0, MailingPreferences = MailingPreferences.ManagerMessages });
-            participantRepo.Add(new Participant { Id = 12, Name = "Shira Peretz", Email = "shira@example.com", IsAttending = false, HasPaid = false, AmountContributed = 0, MailingPreferences = MailingPreferences.newSurveys });
+            IEventNotifier notifier = new EventNotifier();
+            IEmailService emailService = new EmailService();
 
-            var poll = pollRepo.GetById(1);
-            poll.Questions.Add(new PollQuestion<string> { Id = 99, QuestionText = "What food do you prefer?", Options = new List<string> { "Meat", "Fish", "Vegan" }, Votes = new List<PollQuestion<string>.Vote>() });
-            pollRepo.Update(poll);
+            var participantManager = new ParticipantManager(participantRepo, eventRepo, emailService, notifier);
+            var financeManager = new FinanceManager(participantRepo, vendorRepo, eventRepo, emailService, notifier);
+            var pollManager = new PollManager(pollRepo, eventRepo, notifier);
 
-            var existing = poll.Questions[0].Votes.FirstOrDefault(v => v.ParticipantId == 1);
-            if (existing != null)
-                existing.Choice = poll.Questions[0].Options[1];
-            else
-                poll.Questions[0].Votes.Add(new PollQuestion<string>.Vote { ParticipantId = 1, Choice = poll.Questions[0].Options[1] });
-            pollRepo.Update(poll);
+            // ===== מסך: מנהל האירוע לוחץ על "צור סקר חדש" =====
+            Console.WriteLine("\n=== יצירת סקר חדש ===");
+            pollManager.CreatePoll(
+                "Food Preferences",
+                new List<(string, List<string>)>
+                {
+            ("What food do you prefer?", new List<string> { "Meat", "Fish", "Vegan" }),
+            ("Any allergies?", new List<string> { "None", "Gluten", "Dairy" })
+                },
+                eventId: 1
+            );
+            Console.WriteLine("הסקר נוצר בהצלחה!");
 
-            Console.WriteLine("\n--- כל המשתתפים ---");
-            foreach (var p in participantRepo.GetAll())
-                Console.WriteLine($"Id={p.Id} | {p.Name} | {p.Email} | מגיע: {p.IsAttending?.ToString() ?? "טרם השיב"} | שילם: {p.HasPaid}");
+            // ===== מסך: משתתף נכנס לסקר ולוחץ על תשובה =====
+            Console.WriteLine("\n=== הצבעה בסקר ===");
+            var newPoll = pollRepo.GetAll().Last();
+            pollManager.SubmitVote(newPoll.Id, 1, participantId: 1, choice: "Meat");
+            pollManager.SubmitVote(newPoll.Id, 1, participantId: 2, choice: "Vegan");
+            pollManager.SubmitVote(newPoll.Id, 1, participantId: 3, choice: "Meat");
+            Console.WriteLine("ההצבעות נרשמו!");
 
-            receiptRepo.Add(new ReceiptDetails { Id = 1, Amount = 500, Date = DateTime.Now, FilePath = "test_receipt.pdf" });
-
-            try
+            // ===== מסך: מנהל לוחץ על "ראה תוצאות סקר" =====
+            Console.WriteLine("\n=== תוצאות הסקר ===");
+            var results = pollManager.GetPollResults(newPoll.Id);
+            foreach (var q in results)
             {
-                receiptRepo.Update(new ReceiptDetails { Id = 1, Amount = 999, Date = DateTime.Now, FilePath = "" });
+                Console.WriteLine($"\nשאלה: {q.QuestionText}");
+                foreach (var option in q.Percentages)
+                    Console.WriteLine($"  {option.Key}: {option.Value:F1}%");
+                Console.WriteLine($"  מנצח: {q.Winner}");
             }
-            catch (NotSupportedException ex)
-            {
-                Console.WriteLine($"שגיאה צפויה: {ex.Message}");
-            }
+
+            // ===== מסך: משתתף לוחץ על "אשר הגעה" =====
+            Console.WriteLine("\n=== אישור הגעה ===");
+            participantManager.ConfirmRsvp(participantId: 2, isAttending: true);
+            Console.WriteLine("הגעה אושרה!");
+
+            // ===== מסך: מנהל לוחץ על "שלח תזכורת לשלם" =====
+            Console.WriteLine("\n=== שליחת תזכורות תשלום ===");
+            financeManager.SendPaymentReminders(eventId: 1, bankDetails: "Bank Leumi | Account: 12345");
+
+            // ===== מסך: מנהל לוחץ על "סמן ששולם" עבור משתתף =====
+            Console.WriteLine("\n=== רישום תשלום ===");
+            financeManager.RegisterPayment(participantId: 2, amount: 200);
+            Console.WriteLine("התשלום נרשם!");
+
+            // ===== מסך: מנהל לוחץ על "מצב פיננסי" =====
+            Console.WriteLine("\n=== סיכום פיננסי ===");
+            var summary = financeManager.GetFinancialSummary(eventId: 1);
+            Console.WriteLine($"הכנסות: {summary.TotalIncome:C}");
+            Console.WriteLine($"הוצאות: {summary.TotalExpenses:C}");
+            Console.WriteLine($"יתרה: {summary.Balance:C}");
         }
+
     }
 }

@@ -12,5 +12,7 @@
         void RaiseRsvpConfirmed(int participantId);
         void RaisePollCreated(int pollId);
         void RaisePollAnswered(int participantId);
+        void RaiseEventDetailsChanged(int eventId);
+
     }
 }
