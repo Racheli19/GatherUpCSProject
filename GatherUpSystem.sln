@@ -3,11 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.11.35222.181
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GatherUp.core", "GatherUpSystem\GatherUp.core.csproj", "{629BD165-A93C-48AA-820A-755513BF6323}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GatherUp.core", "GatherUpSystem\GatherUp.core.csproj", "{629BD165-A93C-48AA-820A-755513BF6323}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GatherUp.Infrastructure", "GatherUp.Infrastructure\GatherUp.Infrastructure.csproj", "{B969E929-7035-4406-998E-23E15423E50A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GatherUp.Infrastructure", "GatherUp.Infrastructure\GatherUp.Infrastructure.csproj", "{B969E929-7035-4406-998E-23E15423E50A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GatherUp.Tests", "GatherUp.Tests\GatherUp.Tests.csproj", "{669E7069-0801-4057-9C51-30F35A6147BB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GatherUp.Tests", "GatherUp.Tests\GatherUp.Tests.csproj", "{669E7069-0801-4057-9C51-30F35A6147BB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GatherUp.BL", "GatherUp.BL\GatherUp.BL.csproj", "{F5AEA4E4-DDBA-4D03-9207-3A14E63E5913}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,6 +29,10 @@ Global
 		{669E7069-0801-4057-9C51-30F35A6147BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{669E7069-0801-4057-9C51-30F35A6147BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{669E7069-0801-4057-9C51-30F35A6147BB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5AEA4E4-DDBA-4D03-9207-3A14E63E5913}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5AEA4E4-DDBA-4D03-9207-3A14E63E5913}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5AEA4E4-DDBA-4D03-9207-3A14E63E5913}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5AEA4E4-DDBA-4D03-9207-3A14E63E5913}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

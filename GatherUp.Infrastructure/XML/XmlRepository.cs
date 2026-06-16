@@ -19,12 +19,14 @@ namespace GatherUp.Infrastructure.XML
         }
 
 
-        public virtual void Add(T entity){
+        public virtual void Add(T entity)
+        {
             var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
             list.Add(entity);
             XMLSerializer.SaveToFile<List<T>>(xmlfilePath, list);
         }
-        public virtual T GetById(int id) {
+        public virtual T GetById(int id)
+        {
             var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
             T item = list.FirstOrDefault(x => x.Id == id);
             return item;
@@ -39,7 +41,8 @@ namespace GatherUp.Infrastructure.XML
             return list;
 
         }
-        public virtual void Update(T entity){
+        public virtual void Update(T entity)
+        {
             var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
             int index = list.FindIndex(x => x.Id == entity.Id);
 

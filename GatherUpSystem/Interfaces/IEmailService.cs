@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace GatherUp.core.Interfaces
 {
-    internal interface IEmailService
+    public interface IEmailService
     {
+        void SendEmail(string to, string subject, string body);
     }
 }
