@@ -1,6 +1,7 @@
 using GatherUp.core.DO;
 using GatherUp.core.Exceptions;
 using GatherUp.core.Interfaces;
+using GatherUp.BL.Results;
 
 namespace GatherUp.BL.services
 {

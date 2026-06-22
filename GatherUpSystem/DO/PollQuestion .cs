@@ -5,6 +5,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Serialization;
+using System.Diagnostics.CodeAnalysis;
+
 
 namespace GatherUp.core.DO
 {
@@ -28,7 +30,7 @@ namespace GatherUp.core.DO
         public List<T> Options { get; set; }
         public List<Vote> Votes { get; set; }
 
-        [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
+        [SetsRequiredMembers]
         public PollQuestion()
         {
             QuestionText = string.Empty;
