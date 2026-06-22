@@ -1,15 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Diagnostics.CodeAnalysis;
 
 namespace GatherUp.core.DO
 {
-    public class EventManager :Person
+    public class EventManager : Person
     {
-        public EventManager()
-        {
-        }
+        [SetsRequiredMembers]
+        public EventManager() { }
     }
 }

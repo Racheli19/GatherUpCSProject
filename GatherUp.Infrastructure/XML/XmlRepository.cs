@@ -30,8 +30,8 @@ namespace GatherUp.Infrastructure.XML
         {
             var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
             T item = list.FirstOrDefault(x => x.Id == id);
+            if (item == null) throw new KeyNotFoundException($"{typeof(T).Name} with Id={id} was not found.");
             return item;
-
         }
 
         //We added this function even though it was not in the requirements
@@ -59,14 +59,9 @@ namespace GatherUp.Infrastructure.XML
         {
             var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
             T item = list.FirstOrDefault(x => x.Id == id);
-
-            if (item != null)
-            {
-                list.Remove(item);
-                XMLSerializer.SaveToFile<List<T>>(xmlfilePath, list);
-
-
-            }
+            if (item == null) throw new KeyNotFoundException($"{typeof(T).Name} with Id={id} was not found.");
+            list.Remove(item);
+            XMLSerializer.SaveToFile<List<T>>(xmlfilePath, list);
         }
     }
 }

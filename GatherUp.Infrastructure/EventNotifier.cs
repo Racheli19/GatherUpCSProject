@@ -1,20 +1,19 @@
-﻿using GatherUp.core.Interfaces;
+using GatherUp.core.Interfaces;
 
 namespace GatherUp.Infrastructure
 {
     public class EventNotifier : IEventNotifier
     {
-        public event Action<int> OnRsvpConfirmed;
-        public event Action<int> OnPaymentMade;
-        public event Action<int> OnPollAnswered;
-        public event Action<int> OnPollCreated;
-        public event Action<int> OnEventDetailsChanged;
+        public event EventHandler<int> OnRsvpConfirmed;
+        public event EventHandler<int> OnPaymentMade;
+        public event EventHandler<int> OnPollAnswered;
+        public event EventHandler<int> OnPollCreated;
+        public event EventHandler<int> OnEventDetailsChanged;
 
-        public void RaiseRsvpConfirmed(int participantId) => OnRsvpConfirmed?.Invoke(participantId);
-        public void RaisePaymentMade(int participantId) => OnPaymentMade?.Invoke(participantId);
-        public void RaisePollCreated(int pollId) => OnPollCreated?.Invoke(pollId);
-        public void RaisePollAnswered(int participantId) => OnPollAnswered?.Invoke(participantId);
-        public void RaiseEventDetailsChanged(int eventId) => OnEventDetailsChanged?.Invoke(eventId);
-
+        public void RaiseRsvpConfirmed(int participantId) => OnRsvpConfirmed?.Invoke(this, participantId);
+        public void RaisePaymentMade(int participantId) => OnPaymentMade?.Invoke(this, participantId);
+        public void RaisePollCreated(int pollId) => OnPollCreated?.Invoke(this, pollId);
+        public void RaisePollAnswered(int participantId) => OnPollAnswered?.Invoke(this, participantId);
+        public void RaiseEventDetailsChanged(int eventId) => OnEventDetailsChanged?.Invoke(this, eventId);
     }
 }

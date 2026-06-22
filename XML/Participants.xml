@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfParticipant xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Participant id="1">
+    <Name>Moshe Cohen</Name>
+    <Email>rachelsalikov@gmail.com</Email>
+    <IsAttending>true</IsAttending>
+    <HasPaid>true</HasPaid>
+    <AmountContributed>150</AmountContributed>
+    <MailingPreferences>ChangesEventDetails ManagerMessages newSurveys</MailingPreferences>
+  </Participant>
+  <Participant id="2">
+    <Name>David Levi</Name>
+    <Email>tzipi9313@gmail.com</Email>
+    <IsAttending>true</IsAttending>
+    <HasPaid>true</HasPaid>
+    <AmountContributed>200</AmountContributed>
+    <MailingPreferences>ChangesEventDetails</MailingPreferences>
+  </Participant>
+  <Participant id="3">
+    <Name>Yaakov Mizrahi</Name>
+    <Email>birthday40mami@gmail.com</Email>
+    <IsAttending xsi:nil="true" />
+    <HasPaid>false</HasPaid>
+    <AmountContributed>50</AmountContributed>
+    <MailingPreferences>ChangesEventDetails ManagerMessages</MailingPreferences>
+  </Participant>
+</ArrayOfParticipant>

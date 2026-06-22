@@ -1,14 +1,10 @@
 ﻿using GatherUp.core.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Diagnostics.CodeAnalysis;
 using System.Xml.Serialization; 
 
 namespace GatherUp.core.DO
 {
-    public class Person : IEntity
+    public abstract class Person : IEntity
     {
         [XmlAttribute("id")]
         public int Id { get; set; }
@@ -17,12 +13,11 @@ namespace GatherUp.core.DO
 
         public required string Email { get; set; }
 
+        [SetsRequiredMembers]
         public Person()
         {
             Name = string.Empty;
             Email = string.Empty;
-            //We added these lines to the void constructor because of the serialization.
-
         }
 
     }

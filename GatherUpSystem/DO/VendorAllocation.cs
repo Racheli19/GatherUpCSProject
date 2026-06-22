@@ -12,12 +12,14 @@ namespace GatherUp.core.DO
     {
         [XmlAttribute("id")]
         public int Id { get; set; }
-        public string Name { get; set; }
+        public required string Name { get; set; }
         public decimal AmountOwed { get; set; }
         public bool HasReceipt { get; set; }
         public List<ReceiptDetails> Receipts { get; set; }
+        [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
         public VendorAllocation()
         {
+            Name = string.Empty;
             Receipts = new List<ReceiptDetails>();
         }
         public void AddReceipt(ReceiptDetails receipt)

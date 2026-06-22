@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfPoll xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Poll id="1">
+    <Name>Initial Event Poll</Name>
+    <Description>Collecting initial preferences for the event</Description>
+    <ClosingDate>2026-07-01T00:00:00</ClosingDate>
+    <Questions>
+      <PollQuestionOfString id="0">
+        <QuestionText>What date do you prefer for the event?</QuestionText>
+        <Options>
+          <string>2026-07-10</string>
+          <string>2026-07-15</string>
+          <string>2026-07-20</string>
+        </Options>
+        <Votes>
+          <VoteOfString>
+            <ParticipantId>1</ParticipantId>
+            <Choice>2026-07-15</Choice>
+          </VoteOfString>
+          <VoteOfString>
+            <ParticipantId>2</ParticipantId>
+            <Choice>2026-07-15</Choice>
+          </VoteOfString>
+          <VoteOfString>
+            <ParticipantId>3</ParticipantId>
+            <Choice>2026-07-20</Choice>
+          </VoteOfString>
+        </Votes>
+      </PollQuestionOfString>
+      <PollQuestionOfString id="0">
+        <QuestionText>Preferred location?</QuestionText>
+        <Options>
+          <string>Tel Aviv</string>
+          <string>Jerusalem</string>
+          <string>Haifa</string>
+        </Options>
+        <Votes>
+          <VoteOfString>
+            <ParticipantId>1</ParticipantId>
+            <Choice>Tel Aviv</Choice>
+          </VoteOfString>
+          <VoteOfString>
+            <ParticipantId>2</ParticipantId>
+            <Choice>Haifa</Choice>
+          </VoteOfString>
+        </Votes>
+      </PollQuestionOfString>
+    </Questions>
+  </Poll>
+  <Poll id="2">
+    <Name>Post Event Feedback</Name>
+    <Description>Feedback after the event</Description>
+    <ClosingDate>2026-08-01T00:00:00</ClosingDate>
+    <Questions>
+      <PollQuestionOfString id="0">
+        <QuestionText>How satisfied are you?</QuestionText>
+        <Options>
+          <string>Very satisfied</string>
+          <string>Satisfied</string>
+          <string>Neutral</string>
+          <string>Dissatisfied</string>
+        </Options>
+        <Votes>
+          <VoteOfString>
+            <ParticipantId>1</ParticipantId>
+            <Choice>Very satisfied</Choice>
+          </VoteOfString>
+          <VoteOfString>
+            <ParticipantId>2</ParticipantId>
+            <Choice>Satisfied</Choice>
+          </VoteOfString>
+        </Votes>
+      </PollQuestionOfString>
+      <PollQuestionOfString id="0">
+        <QuestionText>Would you attend again?</QuestionText>
+        <Options>
+          <string>Yes</string>
+          <string>No</string>
+        </Options>
+        <Votes>
+          <VoteOfString>
+            <ParticipantId>1</ParticipantId>
+            <Choice>Yes</Choice>
+          </VoteOfString>
+        </Votes>
+      </PollQuestionOfString>
+    </Questions>
+  </Poll>
+  <Poll id="3">
+    <Name>Food Preferences</Name>
+    <ClosingDate>2026-08-01T00:00:00</ClosingDate>
+    <Questions>
+      <PollQuestionOfString id="1">
+        <QuestionText>What food do you prefer?</QuestionText>
+        <Options>
+          <string>Meat</string>
+          <string>Fish</string>
+          <string>Vegan</string>
+        </Options>
+        <Votes>
+          <VoteOfString>
+            <ParticipantId>1</ParticipantId>
+            <Choice>Meat</Choice>
+          </VoteOfString>
+          <VoteOfString>
+            <ParticipantId>2</ParticipantId>
+            <Choice>Vegan</Choice>
+          </VoteOfString>
+          <VoteOfString>
+            <ParticipantId>3</ParticipantId>
+            <Choice>Meat</Choice>
+          </VoteOfString>
+        </Votes>
+      </PollQuestionOfString>
+      <PollQuestionOfString id="2">
+        <QuestionText>Any allergies?</QuestionText>
+        <Options>
+          <string>None</string>
+          <string>Gluten</string>
+          <string>Dairy</string>
+        </Options>
+        <Votes />
+      </PollQuestionOfString>
+    </Questions>
+  </Poll>
+</ArrayOfPoll>

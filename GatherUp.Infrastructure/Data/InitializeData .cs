@@ -1,10 +1,5 @@
-﻿using GatherUp.core.DO;
+using GatherUp.core.DO;
 using GatherUp.core.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GatherUp.Infrastructure.Data
 {
@@ -15,9 +10,16 @@ namespace GatherUp.Infrastructure.Data
             IRepository<VendorAllocation> vendorRepo,
             IRepository<Poll> pollRepo,
             IRepository<Participant> participantRepo,
-             IRepository<ReceiptDetails> receiptRepo
-            )
+            IRepository<ReceiptDetails> receiptRepo,
+            IRepository<EventManager> managerRepo,
+            IRepository<EventHost> hostRepo)
         {
+            foreach (var m in ManagerData.Managers)
+                managerRepo.Add(m);
+
+            foreach (var h in EventHostData.Hosts)
+                hostRepo.Add(h);
+
             foreach (var ev in EventData.Events)
                 eventRepo.Add(ev);
 
@@ -32,4 +34,3 @@ namespace GatherUp.Infrastructure.Data
         }
     }
 }
-

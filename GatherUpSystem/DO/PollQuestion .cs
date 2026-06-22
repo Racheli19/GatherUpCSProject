@@ -24,12 +24,14 @@ namespace GatherUp.core.DO
 
         [XmlAttribute("id")]
         public int Id { get; set; }
-        public string QuestionText { get; set; }
+        public required string QuestionText { get; set; }
         public List<T> Options { get; set; }
         public List<Vote> Votes { get; set; }
 
+        [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
         public PollQuestion()
         {
+            QuestionText = string.Empty;
             Options = new List<T>();
             Votes = new List<Vote>();
         }

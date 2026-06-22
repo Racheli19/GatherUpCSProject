@@ -31,6 +31,7 @@ namespace GatherUp.Infrastructure.XML
 
             XElement newReceipt = new XElement("Receipt",
                 new XAttribute("Id", entity.Id),
+                new XElement("ReceiptNumber", entity.ReceiptNumber),
                 new XElement("Amount", entity.Amount),
                 new XElement("Date", entity.Date),
                 new XElement("FilePath", entity.FilePath)
@@ -51,10 +52,11 @@ namespace GatherUp.Infrastructure.XML
         {
             XDocument doc = XDocument.Load(xmlfilePath);
             XElement element = doc.Root.Elements("Receipt").FirstOrDefault(x => (int)x.Attribute("Id") == id);
-            if (element == null) return null;
+            if (element == null) throw new KeyNotFoundException($"ReceiptDetails with Id={id} was not found.");
             return new ReceiptDetails
             {
                 Id = (int)element.Attribute("Id"),
+                ReceiptNumber = (string)element.Element("ReceiptNumber"),
                 Amount = (decimal)element.Element("Amount"),
                 Date = (DateTime)element.Element("Date"),
                 FilePath = (string)element.Element("FilePath")
@@ -67,6 +69,7 @@ namespace GatherUp.Infrastructure.XML
                 .Select(x => new ReceiptDetails
                 {
                     Id = (int)x.Attribute("Id"),
+                    ReceiptNumber = (string)x.Element("ReceiptNumber"),
                     Amount = (decimal)x.Element("Amount"),
                     Date = (DateTime)x.Element("Date"),
                     FilePath = (string)x.Element("FilePath")

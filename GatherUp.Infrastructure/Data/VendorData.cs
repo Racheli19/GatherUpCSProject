@@ -32,9 +32,9 @@ namespace GatherUp.Infrastructure.Data
 
         static VendorData()
         {
-            Vendors[0].AddReceipt(new ReceiptDetails { Id = 1, Amount = 500m, Date = new DateTime(2026, 6, 1) });
-            Vendors[0].AddReceipt(new ReceiptDetails { Id = 2, Amount = 1000m, Date = new DateTime(2026, 6, 10) });
-            Vendors[2].AddReceipt(new ReceiptDetails { Id = 3, Amount = 600m, Date = new DateTime(2026, 5, 25) });
+            Vendors[0].AddReceipt(new ReceiptDetails { Id = 1, ReceiptNumber = "RCP-001", Amount = 500m, Date = new DateTime(2026, 6, 1), FilePath = "" });
+            Vendors[0].AddReceipt(new ReceiptDetails { Id = 2, ReceiptNumber = "RCP-002", Amount = 1000m, Date = new DateTime(2026, 6, 10), FilePath = "" });
+            Vendors[2].AddReceipt(new ReceiptDetails { Id = 3, ReceiptNumber = "RCP-003", Amount = 600m, Date = new DateTime(2026, 5, 25), FilePath = "" });
         }
         }
     }

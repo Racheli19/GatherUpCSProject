@@ -11,6 +11,7 @@ namespace GatherUp.Infrastructure.Data
             {
                 Name = "Initial Event Poll",
                 Description = "Collecting initial preferences for the event",
+                ClosingDate = new DateTime(2026, 7, 1),
                 Questions = new List<PollQuestion<string>>
                 {
                     new PollQuestion<string>
@@ -40,6 +41,7 @@ namespace GatherUp.Infrastructure.Data
             {
                 Name = "Post Event Feedback",
                 Description = "Feedback after the event",
+                ClosingDate = new DateTime(2026, 8, 1),
                 Questions = new List<PollQuestion<string>>
                 {
                     new PollQuestion<string>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Event id="1">
+    <Name>End Of Year Party</Name>
+    <Date>2026-07-15T00:00:00</Date>
+    <Location>Tel Aviv</Location>
+    <Price>200</Price>
+    <ManagerId>1</ManagerId>
+    <HostId>2</HostId>
+    <ParticipantIds>
+      <int>1</int>
+      <int>2</int>
+      <int>3</int>
+    </ParticipantIds>
+    <SupplierIds>
+      <int>1</int>
+    </SupplierIds>
+    <PollIds>
+      <int>1</int>
+      <int>2</int>
+      <int>3</int>
+    </PollIds>
+  </Event>
+</ArrayOfEvent>

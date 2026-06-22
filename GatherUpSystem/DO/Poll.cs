@@ -17,6 +17,10 @@ namespace GatherUp.core.DO
 
         public string Description { get; set; }
 
+        public DateTime ClosingDate { get; set; }
+
+        public bool IsOpen => DateTime.Now < ClosingDate;
+
         public List<PollQuestion<string>> Questions { get; set; }
 
         public Poll()
