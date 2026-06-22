@@ -2,11 +2,11 @@
 {
     public interface IEventNotifier
     {
-        event Action<int> OnRsvpConfirmed;
-        event Action<int> OnPaymentMade;
-        event Action<int> OnPollAnswered;
-        event Action<int> OnPollCreated;
-        event Action<int> OnEventDetailsChanged;
+        event EventHandler<int> OnRsvpConfirmed;
+        event EventHandler<int> OnPaymentMade;
+        event EventHandler<int> OnPollAnswered;
+        event EventHandler<int> OnPollCreated;
+        event EventHandler<int> OnEventDetailsChanged;
 
         void RaisePaymentMade(int participantId);
         void RaiseRsvpConfirmed(int participantId);
