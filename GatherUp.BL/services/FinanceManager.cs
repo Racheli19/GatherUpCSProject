@@ -1,4 +1,5 @@
 using GatherUp.core.DO;
+using GatherUp.core.Exceptions;
 using GatherUp.core.Interfaces;
 
 namespace GatherUp.BL.services
@@ -31,7 +32,7 @@ namespace GatherUp.BL.services
         public void RegisterPayment(int participantId, decimal amount)
         {
             var participant = _participantRepo.GetById(participantId);
-            if (amount <= 0) throw new ArgumentException("Amount must be positive");
+            if (amount <= 0) throw new ValidationException("Amount must be positive");
 
             participant.HasPaid = true;
             participant.AmountContributed = amount;
@@ -43,7 +44,7 @@ namespace GatherUp.BL.services
         // מסך 3g - כפתור "שלח תזכורת לשלם"
         public void SendPaymentReminders(int eventId, string bankDetails)
         {
-            if (string.IsNullOrWhiteSpace(bankDetails)) throw new ArgumentException("Bank details cannot be empty");
+            if (string.IsNullOrWhiteSpace(bankDetails)) throw new ValidationException("Bank details cannot be empty");
 
             var ev = _eventRepo.GetById(eventId);
             _participantRepo.GetAll()

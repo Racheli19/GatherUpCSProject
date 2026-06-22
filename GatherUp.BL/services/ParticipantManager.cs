@@ -1,4 +1,5 @@
 using GatherUp.core.DO;
+using GatherUp.core.Exceptions;
 using GatherUp.core.Interfaces;
 
 namespace GatherUp.BL.services
@@ -23,13 +24,13 @@ namespace GatherUp.BL.services
         public void AddParticipantToEvent(int eventId, Participant participant)
         {
             if (string.IsNullOrWhiteSpace(participant.Name))
-                throw new ArgumentException("Name is required");
+                throw new ValidationException("Name is required");
             if (string.IsNullOrWhiteSpace(participant.Email))
-                throw new ArgumentException("Email is required");
+                throw new ValidationException("Email is required");
 
             var ev = _eventRepo.GetById(eventId);
             if (ev.ParticipantIds.Any(id => id == participant.Id))
-                throw new InvalidOperationException("Participant already in event");
+                throw new ValidationException("Participant already in event");
 
             _participantRepo.Add(participant);
             ev.ParticipantIds.Add(participant.Id);

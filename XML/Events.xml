@@ -6,7 +6,7 @@
     <Location>Tel Aviv</Location>
     <Price>200</Price>
     <ManagerId>1</ManagerId>
-    <HostId>2</HostId>
+    <HostId>1</HostId>
     <ParticipantIds>
       <int>1</int>
       <int>2</int>
@@ -14,11 +14,31 @@
     </ParticipantIds>
     <SupplierIds>
       <int>1</int>
+      <int>2</int>
     </SupplierIds>
     <PollIds>
       <int>1</int>
       <int>2</int>
       <int>3</int>
+    </PollIds>
+  </Event>
+  <Event id="2">
+    <Name>Team Building Day</Name>
+    <Date>2026-09-10T00:00:00</Date>
+    <Location>Jerusalem</Location>
+    <Price>150</Price>
+    <ManagerId>2</ManagerId>
+    <HostId>1</HostId>
+    <ParticipantIds>
+      <int>4</int>
+      <int>5</int>
+    </ParticipantIds>
+    <SupplierIds>
+      <int>3</int>
+    </SupplierIds>
+    <PollIds>
+      <int>4</int>
+      <int>5</int>
     </PollIds>
   </Event>
 </ArrayOfEvent>

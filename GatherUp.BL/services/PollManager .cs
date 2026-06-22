@@ -1,4 +1,5 @@
 using GatherUp.core.DO;
+using GatherUp.core.Exceptions;
 using GatherUp.core.Interfaces;
 
 namespace GatherUp.BL.services
@@ -44,10 +45,10 @@ namespace GatherUp.BL.services
         public void SubmitVote(int pollId, int questionId, int participantId, string choice)
         {
             var poll = _pollRepo.GetById(pollId);
-            if (!poll.IsOpen) throw new InvalidOperationException("Poll is closed");
+            if (!poll.IsOpen) throw new ValidationException("Poll is closed");
 
             var question = poll.Questions.FirstOrDefault(q => q.Id == questionId);
-            if (question == null) throw new ArgumentException("Question not found");
+            if (question == null) throw new NotFoundException("PollQuestion", questionId);
 
             var existingVote = question.Votes.FirstOrDefault(v => v.ParticipantId == participantId);
             if (existingVote != null)

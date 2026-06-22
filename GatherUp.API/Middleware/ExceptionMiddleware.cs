@@ -1,0 +1,44 @@
+using GatherUp.core.Exceptions;
+using System.Text.Json;
+
+namespace GatherUp.API.Middleware
+{
+    public class ExceptionMiddleware
+    {
+        private readonly RequestDelegate _next;
+
+        public ExceptionMiddleware(RequestDelegate next)
+        {
+            _next = next;
+        }
+
+        public async Task InvokeAsync(HttpContext context)
+        {
+            try
+            {
+                await _next(context);
+            }
+            catch (Exception ex)
+            {
+                await HandleExceptionAsync(context, ex);
+            }
+        }
+
+        private static Task HandleExceptionAsync(HttpContext context, Exception ex)
+        {
+            var (statusCode, message) = ex switch
+            {
+                NotFoundException e       => (StatusCodes.Status404NotFound, e.Message),
+                ValidationException e     => (StatusCodes.Status400BadRequest, e.Message),
+                LockedReceiptException e  => (StatusCodes.Status400BadRequest, e.Message),
+                _                         => (StatusCodes.Status500InternalServerError, "An unexpected error occurred.")
+            };
+
+            context.Response.ContentType = "application/json";
+            context.Response.StatusCode = statusCode;
+
+            var body = JsonSerializer.Serialize(new { error = message });
+            return context.Response.WriteAsync(body);
+        }
+    }
+}

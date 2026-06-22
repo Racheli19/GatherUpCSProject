@@ -9,8 +9,14 @@ namespace GatherUp.Infrastructure.Email
     {
         private readonly string _smtpServer = "smtp.gmail.com";
         private readonly int _smtpPort = 587;
-        private readonly string _senderEmail = "YOUR_GMAIL@gmail.com";
-        private readonly string _appPassword = "YOUR_APP_PASSWORD";
+        private readonly string _senderEmail;
+        private readonly string _appPassword;
+
+        public EmailService(string senderEmail, string appPassword)
+        {
+            _senderEmail = senderEmail;
+            _appPassword = appPassword;
+        }
 
 
         public void SendEmail(string to, string subject, string body)

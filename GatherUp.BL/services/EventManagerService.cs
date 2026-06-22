@@ -1,4 +1,5 @@
 using GatherUp.core.DO;
+using GatherUp.core.Exceptions;
 using GatherUp.core.Interfaces;
 
 namespace GatherUp.BL.services
@@ -44,7 +45,7 @@ namespace GatherUp.BL.services
         public void CreateEvent(Event newEvent)
         {
             if (string.IsNullOrWhiteSpace(newEvent.Name))
-                throw new ArgumentException("Event name is required");
+                throw new ValidationException("Event name is required");
             _eventRepo.Add(newEvent);
         }
 
@@ -55,7 +56,7 @@ namespace GatherUp.BL.services
         // מסך 3g - שליחת הודעה ישירה מהמנהל למשתתפים שביקשו
         public void SendMessageToParticipants(int eventId, string subject, string message)
         {
-            if (string.IsNullOrWhiteSpace(message)) throw new ArgumentException("Message cannot be empty");
+            if (string.IsNullOrWhiteSpace(message)) throw new ValidationException("Message cannot be empty");
 
             var ev = _eventRepo.GetById(eventId);
             _participantRepo.GetAll()

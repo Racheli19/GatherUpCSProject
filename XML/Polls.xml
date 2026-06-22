@@ -123,4 +123,49 @@
       </PollQuestionOfString>
     </Questions>
   </Poll>
+  <Poll id="4">
+    <Name>Team Building Activities</Name>
+    <Description>Vote for preferred activities</Description>
+    <ClosingDate>2026-09-01T00:00:00</ClosingDate>
+    <Questions>
+      <PollQuestionOfString id="1">
+        <QuestionText>Which activity do you prefer?</QuestionText>
+        <Options>
+          <string>Hiking</string>
+          <string>Escape Room</string>
+          <string>Cooking Class</string>
+        </Options>
+        <Votes>
+          <VoteOfString>
+            <ParticipantId>4</ParticipantId>
+            <Choice>Escape Room</Choice>
+          </VoteOfString>
+          <VoteOfString>
+            <ParticipantId>5</ParticipantId>
+            <Choice>Hiking</Choice>
+          </VoteOfString>
+        </Votes>
+      </PollQuestionOfString>
+    </Questions>
+  </Poll>
+  <Poll id="5">
+    <Name>Schedule Preference</Name>
+    <Description>Morning or afternoon?</Description>
+    <ClosingDate>2026-09-01T00:00:00</ClosingDate>
+    <Questions>
+      <PollQuestionOfString id="1">
+        <QuestionText>Preferred time slot?</QuestionText>
+        <Options>
+          <string>Morning 9:00</string>
+          <string>Afternoon 14:00</string>
+        </Options>
+        <Votes>
+          <VoteOfString>
+            <ParticipantId>4</ParticipantId>
+            <Choice>Morning 9:00</Choice>
+          </VoteOfString>
+        </Votes>
+      </PollQuestionOfString>
+    </Questions>
+  </Poll>
 </ArrayOfPoll>

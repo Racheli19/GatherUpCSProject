@@ -1,4 +1,5 @@
-﻿using GatherUp.core.Interfaces;
+﻿using GatherUp.core.Exceptions;
+using GatherUp.core.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,7 +31,7 @@ namespace GatherUp.Infrastructure.XML
         {
             var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
             T item = list.FirstOrDefault(x => x.Id == id);
-            if (item == null) throw new KeyNotFoundException($"{typeof(T).Name} with Id={id} was not found.");
+            if (item == null) throw new NotFoundException(typeof(T).Name, id);
             return item;
         }
 
@@ -59,7 +60,7 @@ namespace GatherUp.Infrastructure.XML
         {
             var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
             T item = list.FirstOrDefault(x => x.Id == id);
-            if (item == null) throw new KeyNotFoundException($"{typeof(T).Name} with Id={id} was not found.");
+            if (item == null) throw new NotFoundException(typeof(T).Name, id);
             list.Remove(item);
             XMLSerializer.SaveToFile<List<T>>(xmlfilePath, list);
         }
