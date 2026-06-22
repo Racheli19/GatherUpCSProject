@@ -22,7 +22,12 @@ namespace GatherUp.Infrastructure.XML
 
         public override void Add(ReceiptDetails entity)
         {
+           
             XDocument doc = XDocument.Load(xmlfilePath);
+
+            if (doc.Root.Elements("Receipt").Any(x => (int)x.Attribute("Id") == entity.Id))
+                throw new InvalidOperationException("Receipt with this Id already exists");
+
 
             XElement newReceipt = new XElement("Receipt",
                 new XAttribute("Id", entity.Id),

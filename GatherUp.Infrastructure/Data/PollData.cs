@@ -9,14 +9,12 @@ namespace GatherUp.Infrastructure.Data
         {
             new Poll
             {
-                Id = 1,
                 Name = "Initial Event Poll",
                 Description = "Collecting initial preferences for the event",
                 Questions = new List<PollQuestion<string>>
                 {
                     new PollQuestion<string>
                     {
-                        Id = 1,
                         QuestionText = "What date do you prefer for the event?",
                         Options = new List<string> { "2026-07-10", "2026-07-15", "2026-07-20" },
                         Votes = new List<PollQuestion<string>.Vote>
@@ -28,7 +26,6 @@ namespace GatherUp.Infrastructure.Data
                     },
                     new PollQuestion<string>
                     {
-                        Id = 2,
                         QuestionText = "Preferred location?",
                         Options = new List<string> { "Tel Aviv", "Jerusalem", "Haifa" },
                         Votes = new List<PollQuestion<string>.Vote>
@@ -41,14 +38,12 @@ namespace GatherUp.Infrastructure.Data
             },
             new Poll
             {
-                Id = 2,
                 Name = "Post Event Feedback",
                 Description = "Feedback after the event",
                 Questions = new List<PollQuestion<string>>
                 {
                     new PollQuestion<string>
                     {
-                        Id = 1,
                         QuestionText = "How satisfied are you?",
                         Options = new List<string> { "Very satisfied", "Satisfied", "Neutral", "Dissatisfied" },
                         Votes = new List<PollQuestion<string>.Vote>
@@ -59,7 +54,6 @@ namespace GatherUp.Infrastructure.Data
                     },
                     new PollQuestion<string>
                     {
-                        Id = 2,
                         QuestionText = "Would you attend again?",
                         Options = new List<string> { "Yes", "No" },
                         Votes = new List<PollQuestion<string>.Vote>

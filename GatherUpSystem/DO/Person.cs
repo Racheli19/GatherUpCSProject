@@ -13,12 +13,16 @@ namespace GatherUp.core.DO
         [XmlAttribute("id")]
         public int Id { get; set; }
 
-        public string Name { get; set; }
+        public required string Name { get; set; }
 
-        public string Email { get; set; }
+        public required string Email { get; set; }
 
         public Person()
         {
+            Name = string.Empty;
+            Email = string.Empty;
+            //We added these lines to the void constructor because of the serialization.
+
         }
 
     }

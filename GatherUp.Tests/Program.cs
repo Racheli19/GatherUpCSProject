@@ -28,9 +28,9 @@ namespace GatherUp.Tests
 
             Initialize.Init(eventRepo, vendorRepo, pollRepo, participantRepo, receiptRepo);
 
-            participantRepo.Add(new Participant { Id = 10, Name = "Rina Shapiro", Email = "rina@example.com", IsAttending = true, HasPaid = false, AmountContributed = 0, MailingPreferences = MailingPreferences.ChangesEventDetails });
-            participantRepo.Add(new Participant { Id = 11, Name = "Benny Katz", Email = "benny@example.com", IsAttending = null, HasPaid = false, AmountContributed = 0, MailingPreferences = MailingPreferences.ManagerMessages });
-            participantRepo.Add(new Participant { Id = 12, Name = "Shira Peretz", Email = "shira@example.com", IsAttending = false, HasPaid = false, AmountContributed = 0, MailingPreferences = MailingPreferences.newSurveys });
+            participantRepo.Add(new Participant {  Name = "Rina Shapiro", Email = "rina@example.com", IsAttending = true, HasPaid = false, AmountContributed = 0, MailingPreferences = MailingPreferences.ChangesEventDetails });
+            participantRepo.Add(new Participant {  Name = "Benny Katz", Email = "benny@example.com", IsAttending = null, HasPaid = false, AmountContributed = 0, MailingPreferences = MailingPreferences.ManagerMessages });
+            participantRepo.Add(new Participant {  Name = "Shira Peretz", Email = "shira@example.com", IsAttending = false, HasPaid = false, AmountContributed = 0, MailingPreferences = MailingPreferences.newSurveys });
 
             var fetched = participantRepo.GetById(2);
             Console.WriteLine($"נשלף: {fetched?.Name} | מייל: {fetched?.Email} | שילם: {fetched?.HasPaid}");

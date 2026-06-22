@@ -13,7 +13,6 @@ namespace GatherUp.Infrastructure.Data
         {
             new Event
             {
-                Id = 1,
                 Name = "End Of Year Party",
                 Date = new DateTime(2026, 7, 15),
                 Location = "Tel Aviv",

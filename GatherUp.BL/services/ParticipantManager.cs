@@ -32,6 +32,13 @@ namespace GatherUp.BL.services
         // משתמש: מסך 3a - כפתור "הוסף משתתף"
         public void AddParticipantToEvent(int eventId, Participant participant)
         {
+            if (string.IsNullOrWhiteSpace(participant.Name))
+                throw new ArgumentException("Name is required");
+            if (string.IsNullOrWhiteSpace(participant.Email))
+                throw new ArgumentException("Email is required");
+            //We added validation checks to the BL layer because serialization was inefficient
+            //to implement in required.
+
             var ev = _eventRepo.GetById(eventId);
             if (ev == null) throw new ArgumentException("Event not found");
 

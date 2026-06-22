@@ -22,10 +22,8 @@ namespace GatherUp.BL.services
 
         public void CreatePoll(string name, List<(string questionText, List<string> options)> questions, int eventId)
         {
-            var all = _pollRepo.GetAll();
             var poll = new Poll
             {
-                Id = all.Any() ? all.Max(p => p.Id) + 1 : 1,
                 Name = name,
                 Questions = questions.Select((q, i) => new PollQuestion<string>
                 {

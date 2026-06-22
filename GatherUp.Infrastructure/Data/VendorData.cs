@@ -13,21 +13,18 @@ namespace GatherUp.Infrastructure.Data
         {
             new VendorAllocation
             {
-                Id = 1,
                 Name = "Event Catering Ltd",
                 AmountOwed = 1500m
             },
 
             new VendorAllocation
             {
-                Id = 2,
                 Name = "Sound & Light Pro",
                 AmountOwed = 800m
             },
 
             new VendorAllocation
             {
-                Id = 3,
                 Name = "Decoration Studio",
                 AmountOwed = 600m
             }

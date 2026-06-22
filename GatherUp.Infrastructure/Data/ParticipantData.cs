@@ -13,7 +13,6 @@ namespace GatherUp.Infrastructure.Data
         {
             new Participant
             {
-                Id = 1,
                 Name = "Moshe Cohen",
                 Email = "rachelsalikov@gmail.com",
                 IsAttending = true,
@@ -26,7 +25,6 @@ namespace GatherUp.Infrastructure.Data
 
             new Participant
             {
-                Id = 2,
                 Name = "David Levi",
                 Email = "tzipi9313@gmail.com",
                 IsAttending = false,
@@ -38,7 +36,6 @@ namespace GatherUp.Infrastructure.Data
 
             new Participant
             {
-                Id = 3,
                 Name = "Yaakov Mizrahi",
                 Email = "birthday40mami@gmail.com",
                 IsAttending = null,

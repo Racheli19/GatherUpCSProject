@@ -22,6 +22,7 @@ namespace GatherUp.Infrastructure.XML
         public virtual void Add(T entity)
         {
             var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
+            entity.Id = list.Any() ? list.Max(x => x.Id) + 1 : 1;
             list.Add(entity);
             XMLSerializer.SaveToFile<List<T>>(xmlfilePath, list);
         }
