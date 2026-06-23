@@ -10,6 +10,7 @@ namespace GatherUp.core.DO
         public MailingPreferences MailingPreferences { get; set; }
 
         [SetsRequiredMembers]
+
         public Participant() { }
     }
 }

@@ -57,7 +57,7 @@ namespace GatherUp.Tests
             Initialize.Init(eventRepo, vendorRepo, pollRepo, participantRepo, receiptRepo, managerRepo, hostRepo);
 
             EventNotifier notifier = new EventNotifier();
-            IEmailService emailService = new EmailService();
+            IEmailService emailService = new EmailService("YOUR_GMAIL@gmail.com", "YOUR_APP_PASSWORD");
 
             var participantManager = new ParticipantManager(participantRepo, eventRepo, notifier);
             var financeManager = new FinanceManager(participantRepo, vendorRepo, eventRepo, notifier, emailService);

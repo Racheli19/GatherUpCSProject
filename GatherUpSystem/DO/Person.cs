@@ -18,6 +18,8 @@ namespace GatherUp.core.DO
         {
             Name = string.Empty;
             Email = string.Empty;
+            //Because of serialization, it was not efficient to use required, so we
+            //also added validation checks to the BL layer.
         }
 
     }

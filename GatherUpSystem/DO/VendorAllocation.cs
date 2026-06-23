@@ -5,6 +5,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Serialization;
+using System.Diagnostics.CodeAnalysis;
+
 
 namespace GatherUp.core.DO
 {
@@ -16,7 +18,7 @@ namespace GatherUp.core.DO
         public decimal AmountOwed { get; set; }
         public bool HasReceipt { get; set; }
         public List<ReceiptDetails> Receipts { get; set; }
-        [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
+        [SetsRequiredMembers]
         public VendorAllocation()
         {
             Name = string.Empty;
