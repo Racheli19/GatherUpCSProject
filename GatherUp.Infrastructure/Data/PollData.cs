@@ -64,6 +64,25 @@ namespace GatherUp.Infrastructure.Data
                         }
                     }
                 }
+            },
+            new Poll
+            {
+                Name = "Summer Gathering Preferences",
+                Description = "Preferences for the summer gathering",
+                ClosingDate = new DateTime(2026, 8, 1),
+                Questions = new List<PollQuestion<string>>
+                {
+                    new PollQuestion<string>
+                    {
+                        QuestionText = "What activity do you prefer?",
+                        Options = new List<string> { "Hiking", "Beach", "City Tour" },
+                        Votes = new List<PollQuestion<string>.Vote>
+                        {
+                            new PollQuestion<string>.Vote { ParticipantId = 1, Choice = "Beach" },
+                            new PollQuestion<string>.Vote { ParticipantId = 4, Choice = "Hiking" }
+                        }
+                    }
+                }
             }
         };
     }

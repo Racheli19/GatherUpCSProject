@@ -13,7 +13,7 @@ namespace GatherUp.Infrastructure.Data
         {
             new Participant
             {
-                Name = "Moshe Cohen",
+                Name = "Maya Cohen",
                 Email = "rachelsalikov@gmail.com",
                 IsAttending = true,
                 HasPaid = true,
@@ -25,7 +25,7 @@ namespace GatherUp.Infrastructure.Data
 
             new Participant
             {
-                Name = "David Levi",
+                Name = "Shira Levi",
                 Email = "tzipi9313@gmail.com",
                 IsAttending = false,
                 HasPaid = false,
@@ -36,13 +36,23 @@ namespace GatherUp.Infrastructure.Data
 
             new Participant
             {
-                Name = "Yaakov Mizrahi",
+                Name = "Tamar Mizrahi",
                 Email = "birthday40mami@gmail.com",
                 IsAttending = null,
                 HasPaid = false,
                 AmountContributed = 50,
                 MailingPreferences = MailingPreferences.ChangesEventDetails |
                     MailingPreferences.ManagerMessages
+            },
+            new Participant
+            {
+                Name = "Noa Ben David",
+                Email = "leasalikov@gmail.com",
+                IsAttending = true,
+                HasPaid = true,
+                AmountContributed = 150,
+                MailingPreferences = MailingPreferences.ChangesEventDetails |
+                    MailingPreferences.newSurveys
             }
         };
     }

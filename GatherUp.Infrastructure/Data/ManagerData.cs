@@ -11,6 +11,12 @@ namespace GatherUp.Infrastructure.Data
                 Id = 1,
                 Name = "Rachel Cohen",
                 Email = "rachelsalikov@gmail.com"
+            },
+            new EventManager
+            {
+                Id = 2,
+                Name = "Yossi Levi",
+                Email = "yossilevi@gmail.com"
             }
         };
     }

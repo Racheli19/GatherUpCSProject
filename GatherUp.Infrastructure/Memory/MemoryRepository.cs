@@ -1,4 +1,5 @@
-﻿using GatherUp.core.Interfaces;
+﻿using GatherUp.core.Exceptions;
+using GatherUp.core.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,7 +17,9 @@ namespace GatherUp.Infrastructure.Memory
         }
         public T GetById(int id)
         {
-            return memoryRepositoryList.FirstOrDefault(x => x.Id == id);
+            T item = memoryRepositoryList.FirstOrDefault(x => x.Id == id);
+            if (item == null) throw new NotFoundException(typeof(T).Name, id);
+            return item;
         }
 
         public IEnumerable<T> GetAll()
@@ -38,13 +41,7 @@ namespace GatherUp.Infrastructure.Memory
         public void Delete(int id)
         {
             T entity = GetById(id);
-
-            if (entity != null)
-            {
-                memoryRepositoryList.Remove(entity);
-            }
-
-
+            memoryRepositoryList.Remove(entity);
         }
     }
 }
