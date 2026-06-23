@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>GatherUp — לוח בקרה</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <h1>🎉 GatherUp</h1>
+    <div>
+        <span id="welcomeMsg"></span>
+        <button onclick="logout()">התנתק</button>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h2>האירועים שלי</h2>
+        <button onclick="showCreateForm()">+ צור אירוע חדש</button>
+    </div>
+
+    <div id="createForm" class="card" style="display:none">
+        <h3>אירוע חדש</h3>
+        <div id="createMsg"></div>
+        <label>שם האירוע</label>
+        <input type="text" id="newName">
+        <label>תאריך</label>
+        <input type="datetime-local" id="newDate">
+        <label>מיקום</label>
+        <input type="text" id="newLocation">
+        <label>מחיר לאדם (₪)</label>
+        <input type="number" id="newPrice">
+        <button onclick="createEvent()">צור</button>
+        <button class="secondary" onclick="document.getElementById('createForm').style.display='none'">ביטול</button>
+    </div>
+
+    <div id="eventsList" class="grid"></div>
+</div>
+
+<script>
+    const API = 'http://localhost:5189';
+    const token = localStorage.getItem('token');
+    const userId = localStorage.getItem('userId');
+    const userName = localStorage.getItem('userName');
+    const userRole = localStorage.getItem('userRole');
+
+    if (!token) window.location.href = 'index.html';
+
+    document.getElementById('welcomeMsg').textContent = `שלום, ${userName} (${userRole === 'Manager' ? 'מנהל' : 'מארח'})`;
+
+    async function authFetch(url, options = {}) {
+        return fetch(url, {
+            ...options,
+            headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', ...(options.headers || {}) }
+        });
+    }
+
+    async function loadEvents() {
+        const res = await authFetch(`${API}/api/events/by-manager/${userId}`);
+        const events = await res.json();
+        const container = document.getElementById('eventsList');
+
+        if (!events.length) {
+            container.innerHTML = '<p style="color:#888">אין אירועים עדיין</p>';
+            return;
+        }
+
+        container.innerHTML = events.map(e => `
+            <div class="event-card" onclick="window.location.href='event.html?id=${e.id}'">
+                <h3>${e.name}</h3>
+                <p>📅 ${new Date(e.date).toLocaleDateString('he-IL')}</p>
+                <p>📍 ${e.location}</p>
+                <p>💰 ₪${e.price} לאדם</p>
+                <p>👥 ${e.participantIds?.length || 0} משתתפים</p>
+            </div>
+        `).join('');
+    }
+
+    async function createEvent() {
+        const body = {
+            name: document.getElementById('newName').value,
+            date: new Date(document.getElementById('newDate').value).toISOString(),
+            location: document.getElementById('newLocation').value,
+            price: parseFloat(document.getElementById('newPrice').value),
+            participantIds: [], supplierIds: [], pollIds: []
+        };
+
+        const res = await authFetch(`${API}/api/events`, { method: 'POST', body: JSON.stringify(body) });
+
+        if (res.ok) {
+            document.getElementById('createForm').style.display = 'none';
+            loadEvents();
+        } else {
+            const err = await res.json();
+            document.getElementById('createMsg').innerHTML = `<div class="msg error">${err.error || 'שגיאה'}</div>`;
+        }
+    }
+
+    function showCreateForm() {
+        document.getElementById('createForm').style.display = 'block';
+    }
+
+    function logout() {
+        localStorage.clear();
+        window.location.href = 'index.html';
+    }
+
+    loadEvents();
+</script>
+</body>
+</html>

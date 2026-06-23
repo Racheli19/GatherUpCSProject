@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>GatherUp — ניהול פיננסי</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <h1>🎉 GatherUp</h1>
+    <div>
+        <a id="backLink" href="#">← חזור לאירוע</a>
+        <button onclick="logout()">התנתק</button>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- סיכום -->
+    <div class="card" id="summaryCard">
+        <h2>💰 סיכום פיננסי</h2>
+        <div id="summaryContent"><p style="color:#888">טוען...</p></div>
+    </div>
+
+    <!-- תזכורות תשלום -->
+    <div class="card">
+        <h2>📧 שליחת תזכורות תשלום</h2>
+        <div id="reminderMsg"></div>
+        <label>פרטי בנק / העברה</label>
+        <input type="text" id="bankDetails" placeholder="לדוגמה: בנק הפועלים, חשבון 12345">
+        <button onclick="sendReminders()">שלח תזכורות</button>
+    </div>
+
+    <!-- ספקים -->
+    <div class="card">
+        <h2>🏪 ספקים</h2>
+        <button onclick="toggleAddVendor()">+ הוסף ספק</button>
+
+        <div id="addVendorForm" style="display:none; margin-top:16px">
+            <div id="addVendorMsg"></div>
+            <label>שם הספק</label>
+            <input type="text" id="vendorName">
+            <label>סכום חוב (₪)</label>
+            <input type="number" id="vendorAmount">
+            <button onclick="addVendor()">הוסף</button>
+            <button class="secondary" onclick="document.getElementById('addVendorForm').style.display='none'">ביטול</button>
+        </div>
+
+        <div id="vendorsList" style="margin-top:16px"></div>
+    </div>
+
+</div>
+
+<script>
+    const API = 'http://localhost:5189';
+    const token = localStorage.getItem('token');
+    if (!token) window.location.href = 'index.html';
+
+    const params = new URLSearchParams(window.location.search);
+    const eventId = params.get('eventId');
+    if (!eventId) window.location.href = 'dashboard.html';
+
+    document.getElementById('backLink').href = `event.html?id=${eventId}`;
+
+    async function authFetch(url, options = {}) {
+        return fetch(url, {
+            ...options,
+            headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', ...(options.headers || {}) }
+        });
+    }
+
+    async function loadSummary() {
+        const [sumRes, balRes] = await Promise.all([
+            authFetch(`${API}/api/financial/summary/${eventId}`),
+            authFetch(`${API}/api/financial/balance/${eventId}`)
+        ]);
+
+        if (!sumRes.ok) {
+            document.getElementById('summaryContent').innerHTML = '<p style="color:#c62828">אין הרשאה לצפות בדוח</p>';
+            return;
+        }
+
+        const summary = await sumRes.json();
+        const { balance } = await balRes.json();
+
+        document.getElementById('summaryContent').innerHTML = `
+            <table>
+                <tr><th>סה"כ הכנסות</th><td>₪${summary.totalIncome ?? 0}</td></tr>
+                <tr><th>סה"כ הוצאות</th><td>₪${summary.totalExpenses ?? 0}</td></tr>
+                <tr><th>יתרה נוכחית</th><td><strong>₪${balance}</strong></td></tr>
+                <tr><th>משתתפים ששילמו</th><td>${summary.paidCount ?? 0}</td></tr>
+                <tr><th>משתתפים שלא שילמו</th><td>${summary.unpaidCount ?? 0}</td></tr>
+            </table>
+        `;
+    }
+
+    async function loadVendors() {
+        const res = await authFetch(`${API}/api/financial/vendors/${eventId}`);
+        if (!res.ok) return;
+        const vendors = await res.json();
+        const container = document.getElementById('vendorsList');
+
+        if (!vendors.length) {
+            container.innerHTML = '<p style="color:#888">אין ספקים עדיין</p>';
+            return;
+        }
+
+        container.innerHTML = `
+            <table>
+                <tr><th>שם</th><th>חוב</th><th>קבלה</th><th>פעולות</th></tr>
+                ${vendors.map(v => `
+                    <tr>
+                        <td>${v.name}</td>
+                        <td>₪${v.amountOwed}</td>
+                        <td>${v.hasReceipt ? '<span class="badge green">יש קבלה</span>' : '<span class="badge gray">אין קבלה</span>'}</td>
+                        <td><button onclick="addDebt(${v.id})" class="secondary">עדכן חוב</button></td>
+                    </tr>
+                `).join('')}
+            </table>
+        `;
+    }
+
+    async function addVendor() {
+        const body = {
+            name: document.getElementById('vendorName').value,
+            amountOwed: parseFloat(document.getElementById('vendorAmount').value) || 0,
+            hasReceipt: false, receipts: []
+        };
+        const res = await authFetch(`${API}/api/financial/vendor/${eventId}`, { method: 'POST', body: JSON.stringify(body) });
+        if (res.ok) {
+            document.getElementById('addVendorForm').style.display = 'none';
+            loadVendors();
+            loadSummary();
+        } else {
+            document.getElementById('addVendorMsg').innerHTML = '<div class="msg error">שגיאה בהוספת ספק</div>';
+        }
+    }
+
+    async function addDebt(vendorId) {
+        const amount = prompt('הזן סכום חוב חדש (₪):');
+        if (!amount) return;
+        await authFetch(`${API}/api/financial/vendor/${eventId}/${vendorId}/debt`, {
+            method: 'PUT', body: JSON.stringify({ amount: parseFloat(amount) })
+        });
+        loadVendors();
+        loadSummary();
+    }
+
+    async function sendReminders() {
+        const bankDetails = document.getElementById('bankDetails').value;
+        if (!bankDetails) return;
+        const res = await authFetch(`${API}/api/financial/reminders/${eventId}`, {
+            method: 'POST', body: JSON.stringify({ bankDetails })
+        });
+        document.getElementById('reminderMsg').innerHTML = res.ok
+            ? '<div class="msg success">התזכורות נשלחו בהצלחה</div>'
+            : '<div class="msg error">שגיאה בשליחת התזכורות</div>';
+    }
+
+    function toggleAddVendor() {
+        const f = document.getElementById('addVendorForm');
+        f.style.display = f.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+
+    loadSummary();
+    loadVendors();
+</script>
+</body>
+</html>

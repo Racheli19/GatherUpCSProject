@@ -2,16 +2,64 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>GatherUp</title>
+    <title>GatherUp — כניסה</title>
+    <link rel="stylesheet" href="style.css">
     <style>
-        body { font-family: Arial, sans-serif; text-align: center; margin-top: 100px; background: #f4f4f4; }
-        h1 { color: #333; }
-        a { display: inline-block; margin-top: 20px; padding: 10px 30px; background: #0078d4; color: white; text-decoration: none; border-radius: 5px; }
+        body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .login-box { background: white; border-radius: 12px; padding: 40px; width: 360px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .logo { text-align: center; margin-bottom: 28px; }
+        .logo h1 { color: #1a73e8; font-size: 2rem; }
+        .logo p { color: #888; font-size: 0.9rem; }
+        button { width: 100%; margin: 0; }
     </style>
 </head>
 <body>
-    <h1>GatherUp 🎉</h1>
-    <p>מערכת ניהול אירועים</p>
-    <a href="/swagger">פתח Swagger API</a>
+<div class="login-box">
+    <div class="logo">
+        <h1>🎉 GatherUp</h1>
+        <p>מערכת ניהול אירועים</p>
+    </div>
+    <div id="msg"></div>
+    <label>אימייל</label>
+    <input type="email" id="email" placeholder="your@email.com">
+    <label>סיסמה (לא נדרש)</label>
+    <input type="password" id="password" placeholder="כלשהי">
+    <button onclick="login()">כניסה</button>
+</div>
+
+<script>
+    const API = 'http://localhost:5189';
+
+    async function login() {
+        const email = document.getElementById('email').value.trim();
+        if (!email) return showMsg('נא להזין אימייל', 'error');
+
+        const res = await fetch(`${API}/api/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password: document.getElementById('password').value })
+        });
+
+        if (!res.ok) return showMsg('אימייל לא נמצא במערכת', 'error');
+
+        const data = await res.json();
+        localStorage.setItem('token', data.token);
+
+        // פענוח תפקיד מהטוקן
+        const payload = JSON.parse(atob(data.token.split('.')[1]));
+        localStorage.setItem('userId', payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier']);
+        localStorage.setItem('userName', payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name']);
+        localStorage.setItem('userRole', payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role']);
+
+        window.location.href = 'dashboard.html';
+    }
+
+    function showMsg(text, type) {
+        document.getElementById('msg').innerHTML = `<div class="msg ${type}">${text}</div>`;
+    }
+
+    // אם כבר מחובר
+    if (localStorage.getItem('token')) window.location.href = 'dashboard.html';
+</script>
 </body>
 </html>

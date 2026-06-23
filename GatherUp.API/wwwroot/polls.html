@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>GatherUp — סקרים</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <h1>🎉 GatherUp</h1>
+    <div>
+        <a id="backLink" href="#">← חזור לאירוע</a>
+        <button onclick="logout()">התנתק</button>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="card">
+        <h2>📊 סקרים</h2>
+        <button id="createPollBtn" onclick="toggleCreateForm()" style="display:none">+ צור סקר חדש</button>
+    </div>
+
+    <div id="createForm" class="card" style="display:none">
+        <h3>סקר חדש</h3>
+        <div id="createMsg"></div>
+        <label>שם הסקר</label>
+        <input type="text" id="pollName">
+        <label>תאריך סגירה</label>
+        <input type="datetime-local" id="pollClosing">
+        <div id="questionsContainer">
+            <div class="question-block" data-index="0">
+                <label>שאלה 1</label>
+                <input type="text" placeholder="טקסט השאלה" class="q-text">
+                <label>אפשרויות (אחת בשורה)</label>
+                <textarea rows="3" class="q-options" placeholder="אפשרות א&#10;אפשרות ב&#10;אפשרות ג"></textarea>
+            </div>
+        </div>
+        <button class="secondary" onclick="addQuestion()">+ הוסף שאלה</button>
+        <button onclick="createPoll()">צור סקר</button>
+        <button class="secondary" onclick="document.getElementById('createForm').style.display='none'">ביטול</button>
+    </div>
+
+    <div id="pollsList"></div>
+</div>
+
+<script>
+    const API = 'http://localhost:5189';
+    const token = localStorage.getItem('token');
+    const userId = parseInt(localStorage.getItem('userId'));
+    if (!token) window.location.href = 'index.html';
+
+    const params = new URLSearchParams(window.location.search);
+    const eventId = params.get('eventId');
+    if (!eventId) window.location.href = 'dashboard.html';
+
+    document.getElementById('backLink').href = `event.html?id=${eventId}`;
+
+    async function authFetch(url, options = {}) {
+        return fetch(url, {
+            ...options,
+            headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', ...(options.headers || {}) }
+        });
+    }
+
+    async function loadPolls() {
+        const evRes = await fetch(`${API}/api/events/${eventId}`);
+        const ev = await evRes.json();
+
+        if (ev.managerId === userId) {
+            document.getElementById('createPollBtn').style.display = 'inline-block';
+        }
+
+        if (!ev.pollIds?.length) {
+            document.getElementById('pollsList').innerHTML = '<div class="card"><p style="color:#888">אין סקרים עדיין</p></div>';
+            return;
+        }
+
+        const container = document.getElementById('pollsList');
+        container.innerHTML = '';
+
+        for (const pollId of ev.pollIds) {
+            const res = await fetch(`${API}/api/polls/${pollId}/results`);
+            const poll = await res.json();
+            container.appendChild(renderPoll(poll));
+        }
+    }
+
+    function renderPoll(poll) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const isOpen = new Date(poll.closingDate) > new Date();
+
+        card.innerHTML = `
+            <h3>${poll.name} <span class="badge ${isOpen ? 'green' : 'gray'}">${isOpen ? 'פתוח' : 'סגור'}</span></h3>
+            <p style="color:#888;font-size:0.85rem">סגירה: ${new Date(poll.closingDate).toLocaleDateString('he-IL')}</p>
+            <div id="questions-${poll.id}">
+                ${poll.questions.map(q => renderQuestion(poll.id, q, isOpen)).join('')}
+            </div>
+        `;
+        return card;
+    }
+
+    function renderQuestion(pollId, q, isOpen) {
+        const total = q.results ? Object.values(q.results).reduce((a, b) => a + b, 0) : 0;
+
+        const optionsHtml = q.options.map(opt => {
+            const count = q.results?.[opt] || 0;
+            const pct = total ? Math.round(count / total * 100) : 0;
+            return `
+                <div style="margin:8px 0">
+                    ${isOpen ? `<button onclick="vote(${pollId}, ${q.id}, '${opt}')" class="secondary" style="margin-bottom:4px">${opt}</button>` : `<strong>${opt}</strong>`}
+                    <div style="background:#eee;border-radius:4px;height:8px;margin-top:4px">
+                        <div style="background:#1a73e8;width:${pct}%;height:8px;border-radius:4px"></div>
+                    </div>
+                    <small style="color:#888">${count} הצבעות (${pct}%)</small>
+                </div>
+            `;
+        }).join('');
+
+        return `<div style="margin-top:16px"><p><strong>${q.questionText}</strong></p>${optionsHtml}</div>`;
+    }
+
+    async function vote(pollId, questionId, choice) {
+        const res = await authFetch(`${API}/api/polls/${pollId}/vote`, {
+            method: 'POST', body: JSON.stringify({ questionId, choice })
+        });
+        if (res.ok || res.status === 204) loadPolls();
+        else alert('שגיאה בהצבעה');
+    }
+
+    function addQuestion() {
+        const container = document.getElementById('questionsContainer');
+        const idx = container.children.length;
+        const div = document.createElement('div');
+        div.className = 'question-block';
+        div.innerHTML = `
+            <label>שאלה ${idx + 1}</label>
+            <input type="text" placeholder="טקסט השאלה" class="q-text">
+            <label>אפשרויות (אחת בשורה)</label>
+            <textarea rows="3" class="q-options" placeholder="אפשרות א&#10;אפשרות ב&#10;אפשרות ג"></textarea>
+        `;
+        container.appendChild(div);
+    }
+
+    async function createPoll() {
+        const blocks = document.querySelectorAll('.question-block');
+        const questions = Array.from(blocks).map(b => ({
+            questionText: b.querySelector('.q-text').value,
+            options: b.querySelector('.q-options').value.split('\n').map(s => s.trim()).filter(Boolean)
+        }));
+
+        const body = {
+            name: document.getElementById('pollName').value,
+            closingDate: new Date(document.getElementById('pollClosing').value).toISOString(),
+            questions
+        };
+
+        const res = await authFetch(`${API}/api/polls/create/${eventId}`, { method: 'POST', body: JSON.stringify(body) });
+        if (res.ok) {
+            document.getElementById('createForm').style.display = 'none';
+            loadPolls();
+        } else {
+            document.getElementById('createMsg').innerHTML = '<div class="msg error">שגיאה ביצירת הסקר</div>';
+        }
+    }
+
+    function toggleCreateForm() {
+        const f = document.getElementById('createForm');
+        f.style.display = f.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+
+    loadPolls();
+</script>
+</body>
+</html>

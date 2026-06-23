@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>GatherUp — אירוע</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <h1>🎉 GatherUp</h1>
+    <div>
+        <a href="dashboard.html">← חזור לאירועים</a>
+        <button onclick="logout()">התנתק</button>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- פרטי אירוע -->
+    <div class="card" id="eventDetails"></div>
+
+    <!-- משתתפים -->
+    <div class="card">
+        <h2>👥 משתתפים</h2>
+        <button onclick="toggleAddParticipant()">+ הוסף משתתף</button>
+
+        <div id="addParticipantForm" style="display:none; margin-top:16px">
+            <div id="addPartMsg"></div>
+            <label>שם</label><input type="text" id="partName">
+            <label>אימייל</label><input type="email" id="partEmail">
+            <button onclick="addParticipant()">הוסף</button>
+        </div>
+
+        <div id="participantsList" style="margin-top:16px"></div>
+    </div>
+
+    <!-- שליחת הודעה -->
+    <div class="card">
+        <h2>📢 שלח הודעה למשתתפים</h2>
+        <div id="msgResult"></div>
+        <label>נושא</label><input type="text" id="msgSubject">
+        <label>תוכן</label><textarea id="msgBody" rows="3"></textarea>
+        <button onclick="sendMessage()">שלח</button>
+    </div>
+
+    <!-- סקרים -->
+    <div class="card">
+        <h2>📊 סקרים</h2>
+        <button onclick="window.location.href='polls.html?eventId='+eventId">נהל סקרים</button>
+    </div>
+
+    <!-- ניהול פיננסי -->
+    <div class="card">
+        <h2>💰 ניהול פיננסי</h2>
+        <button onclick="window.location.href='financial.html?eventId='+eventId">פתח ניהול פיננסי</button>
+    </div>
+
+</div>
+
+<script>
+    const API = 'http://localhost:5189';
+    const token = localStorage.getItem('token');
+    const userId = localStorage.getItem('userId');
+    if (!token) window.location.href = 'index.html';
+
+    const params = new URLSearchParams(window.location.search);
+    const eventId = params.get('id');
+    if (!eventId) window.location.href = 'dashboard.html';
+
+    async function authFetch(url, options = {}) {
+        return fetch(url, {
+            ...options,
+            headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', ...(options.headers || {}) }
+        });
+    }
+
+    async function loadEvent() {
+        const res = await fetch(`${API}/api/events/${eventId}`);
+        const e = await res.json();
+        document.title = `GatherUp — ${e.name}`;
+        document.getElementById('eventDetails').innerHTML = `
+            <h2>🎉 ${e.name}</h2>
+            <p>📅 ${new Date(e.date).toLocaleDateString('he-IL')}</p>
+            <p>📍 ${e.location}</p>
+            <p>💰 ₪${e.price} לאדם</p>
+        `;
+    }
+
+    async function loadParticipants() {
+        const res = await authFetch(`${API}/api/participants/by-event/${eventId}`);
+        if (!res.ok) { document.getElementById('participantsList').innerHTML = '<p style="color:#888">אין הרשאה לצפות במשתתפים</p>'; return; }
+        const participants = await res.json();
+
+        if (!participants.length) { document.getElementById('participantsList').innerHTML = '<p style="color:#888">אין משתתפים עדיין</p>'; return; }
+
+        document.getElementById('participantsList').innerHTML = `
+            <table>
+                <tr><th>שם</th><th>אימייל</th><th>הגעה</th><th>שילם</th><th>סכום</th><th>פעולות</th></tr>
+                ${participants.map(p => `
+                    <tr>
+                        <td>${p.name}</td>
+                        <td>${p.email}</td>
+                        <td>${p.isAttending === true ? '<span class="badge green">מגיע</span>' : p.isAttending === false ? '<span class="badge red">לא מגיע</span>' : '<span class="badge gray">טרם אישר</span>'}</td>
+                        <td>${p.hasPaid ? '<span class="badge green">שילם</span>' : '<span class="badge red">לא שילם</span>'}</td>
+                        <td>₪${p.amountContributed}</td>
+                        <td>
+                            <button onclick="registerPayment(${p.id})">רשום תשלום</button>
+                        </td>
+                    </tr>
+                `).join('')}
+            </table>
+        `;
+    }
+
+    async function addParticipant() {
+        const body = {
+            name: document.getElementById('partName').value,
+            email: document.getElementById('partEmail').value,
+            isAttending: null, hasPaid: false, amountContributed: 0, mailingPreferences: 0
+        };
+        const res = await authFetch(`${API}/api/participants/add-to-event/${eventId}`, { method: 'POST', body: JSON.stringify(body) });
+        if (res.ok) {
+            document.getElementById('addParticipantForm').style.display = 'none';
+            loadParticipants();
+        } else {
+            const err = await res.json();
+            document.getElementById('addPartMsg').innerHTML = `<div class="msg error">${err.error || 'שגיאה'}</div>`;
+        }
+    }
+
+    async function registerPayment(participantId) {
+        const amount = prompt('הזן סכום תשלום:');
+        if (!amount) return;
+        await authFetch(`${API}/api/financial/payment/${eventId}/${participantId}`, {
+            method: 'POST', body: JSON.stringify({ amount: parseFloat(amount) })
+        });
+        loadParticipants();
+    }
+
+    async function sendMessage() {
+        const subject = document.getElementById('msgSubject').value;
+        const body = document.getElementById('msgBody').value;
+        const res = await authFetch(`${API}/api/events/${eventId}/message`, {
+            method: 'POST', body: JSON.stringify({ subject, body })
+        });
+        document.getElementById('msgResult').innerHTML = res.ok
+            ? '<div class="msg success">ההודעה נשלחה בהצלחה</div>'
+            : '<div class="msg error">שגיאה בשליחה</div>';
+    }
+
+    function toggleAddParticipant() {
+        const f = document.getElementById('addParticipantForm');
+        f.style.display = f.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+
+    loadEvent();
+    loadParticipants();
+</script>
+</body>
+</html>
