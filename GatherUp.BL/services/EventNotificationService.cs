@@ -24,6 +24,7 @@ namespace GatherUp.BL.services
             notifier.OnPollAnswered += OnPollAnsweredHandler;
             notifier.OnPollCreated += OnPollCreatedHandler;
             notifier.OnEventDetailsChanged += OnEventDetailsChangedHandler;
+            notifier.OnPaymentReminder += OnPaymentReminderHandler;
         }
 
         private void OnRsvpConfirmedHandler(object sender, EventNotificationData data) =>
@@ -69,6 +70,18 @@ namespace GatherUp.BL.services
                     p.Email,
                     $"Event Updated: {ev.Name}",
                     $"Hi {p.Name}, details for {ev.Name} have changed."));
+        }
+
+        private void OnPaymentReminderHandler(object sender, (int eventId, string bankDetails) args)
+        {
+            var ev = _eventRepo.GetById(args.eventId);
+            _participantRepo.GetAll()
+                .Where(p => ev.ParticipantIds.Any(id => id == p.Id) && !p.HasPaid)
+                .ToList()
+                .ForEach(p => _emailService.SendEmail(
+                    p.Email,
+                    $"Payment Reminder: {ev.Name}",
+                    $"Hi {p.Name}, please transfer {ev.Price} for {ev.Name}.\nBank details: {args.bankDetails}"));
         }
     }
 }

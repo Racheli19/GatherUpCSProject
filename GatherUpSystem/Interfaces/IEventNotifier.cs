@@ -9,11 +9,16 @@ namespace GatherUp.core.Interfaces
         event EventHandler<EventNotificationData> OnPollAnswered;
         event EventHandler<int> OnPollCreated;
         event EventHandler<int> OnEventDetailsChanged;
+        event EventHandler<(int eventId, string bankDetails)> OnPaymentReminder;
+
 
         void RaiseRsvpConfirmed(EventNotificationData data);
         void RaisePaymentMade(EventNotificationData data);
         void RaisePollCreated(int eventId);
         void RaisePollAnswered(EventNotificationData data);
         void RaiseEventDetailsChanged(int eventId);
+        void RaisePaymentReminder(int eventId, string bankDetails);
+
+
     }
 }

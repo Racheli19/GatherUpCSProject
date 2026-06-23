@@ -14,7 +14,6 @@ namespace GatherUp.BL.services
             _eventRepo = eventRepo;
         }
 
-        // מסך 3f - כפתור "הוסף ספק"
         public void AddVendorToEvent(int eventId, VendorAllocation vendor)
         {
             var ev = _eventRepo.GetById(eventId);
@@ -28,7 +27,6 @@ namespace GatherUp.BL.services
             _eventRepo.Update(ev);
         }
 
-        // מסך 3f - כפתור "עדכן חוב לספק"
         public void AddVendorDebt(int vendorId, decimal amount)
         {
             var vendor = _vendorRepo.GetById(vendorId);
@@ -39,7 +37,6 @@ namespace GatherUp.BL.services
             _vendorRepo.Update(vendor);
         }
 
-        // מסך 3f - בדיקה האם ספק קיים באירוע
         public bool VendorExistsInEvent(int eventId, int vendorId)
         {
             var ev = _eventRepo.GetById(eventId);
@@ -48,7 +45,6 @@ namespace GatherUp.BL.services
             return ev.SupplierIds.Any(id => id == vendorId);
         }
 
-        // מסך 3f - רשימת כל ספקי האירוע
         public IEnumerable<VendorAllocation> GetEventVendors(int eventId)
         {
             var ev = _eventRepo.GetById(eventId);

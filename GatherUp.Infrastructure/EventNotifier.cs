@@ -10,6 +10,8 @@ namespace GatherUp.Infrastructure
         public event EventHandler<EventNotificationData> OnPollAnswered;
         public event EventHandler<int> OnPollCreated;
         public event EventHandler<int> OnEventDetailsChanged;
+        public event EventHandler<(int eventId, string bankDetails)> OnPaymentReminder;
+
 
         public void RaiseRsvpConfirmed(EventNotificationData data) => OnRsvpConfirmed?.Invoke(this, data);
         public void RaisePaymentMade(EventNotificationData data) => OnPaymentMade?.Invoke(this, data);
@@ -19,5 +21,9 @@ namespace GatherUp.Infrastructure
 
 
         public void RaiseEventDetailsChanged(int eventId) => OnEventDetailsChanged?.Invoke(this, eventId);
+
+        public void RaisePaymentReminder(int eventId, string bankDetails) => OnPaymentReminder?.Invoke(this, (eventId, bankDetails));
+
+
     }
 }

@@ -23,7 +23,6 @@ namespace GatherUp.BL.services
             _notifier = notifier;
         }
 
-        // מסך 3a - כפתור "הוסף משתתף"
         public void AddParticipantToEvent(int eventId, Participant participant)
         {
             if (string.IsNullOrWhiteSpace(participant.Name))
@@ -40,8 +39,6 @@ namespace GatherUp.BL.services
             _eventRepo.Update(ev);
         }
 
-        // מסך 5a - כפתור "אשר הגעה"
-        // מפעיל event - EventManagerService מאזין ושולח מייל למנהל
         public void ConfirmRsvp(int participantId, bool isAttending)
         {
             var participant = _participantRepo.GetById(participantId);
@@ -52,7 +49,9 @@ namespace GatherUp.BL.services
             {
                 var ev = _eventRepo.GetAll()
                     .FirstOrDefault(e => e.ParticipantIds.Any(id => id == participantId));
-                if (ev == null) return;
+                if (ev == null)
+                    throw new ValidationException("Participant is not part of this event");
+
 
                 var manager = _managerRepo.GetById(ev.ManagerId);
                 var data = new EventNotificationData(ev.Id, ev.Name, participant.Id, participant.Name, participant.Email, manager.Email);
@@ -60,7 +59,6 @@ namespace GatherUp.BL.services
             }
         }
 
-        // מסך 3a - רשימת משתתפים
         public IEnumerable<Participant> GetParticipantsWithStatus(int eventId)
         {
             var ev = _eventRepo.GetById(eventId);
@@ -68,7 +66,6 @@ namespace GatherUp.BL.services
                 .Where(p => ev.ParticipantIds.Any(id => id == p.Id));
         }
 
-        // מסך 5f - בחירת סוגי הודעות
         public void UpdateMailingPreferences(int participantId, MailingPreferences preferences)
         {
             var participant = _participantRepo.GetById(participantId);

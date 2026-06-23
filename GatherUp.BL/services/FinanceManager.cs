@@ -12,22 +12,20 @@ namespace GatherUp.BL.services
         private readonly IRepository<Event> _eventRepo;
         private readonly IRepository<EventManager> _managerRepo;
         private readonly IEventNotifier _notifier;
-        private readonly IEmailService _emailService;
 
         public FinanceManager(
             IRepository<Participant> participantRepo,
             IRepository<VendorAllocation> vendorRepo,
             IRepository<Event> eventRepo,
             IRepository<EventManager> managerRepo,
-            IEventNotifier notifier,
-            IEmailService emailService)
+            IEventNotifier notifier
+           )
         {
             _participantRepo = participantRepo;
             _vendorRepo = vendorRepo;
             _eventRepo = eventRepo;
             _managerRepo = managerRepo;
             _notifier = notifier;
-            _emailService = emailService;
         }
 
         // מסך 3a / 5b - כפתור "סמן ששולם"
@@ -54,16 +52,9 @@ namespace GatherUp.BL.services
         public void SendPaymentReminders(int eventId, string bankDetails)
         {
             if (string.IsNullOrWhiteSpace(bankDetails)) throw new ValidationException("Bank details cannot be empty");
-
-            var ev = _eventRepo.GetById(eventId);
-            _participantRepo.GetAll()
-                .Where(p => ev.ParticipantIds.Any(id => id == p.Id) && !p.HasPaid)
-                .ToList()
-                .ForEach(p => _emailService.SendEmail(
-                    p.Email,
-                    $"Payment Reminder: {ev.Name}",
-                    $"Hi {p.Name}, please transfer {ev.Price} for {ev.Name}.\nBank details: {bankDetails}"));
+            _notifier.RaisePaymentReminder(eventId, bankDetails);
         }
+
 
         // מסך 3f - תצוגת מצב פיננסי
         public FinancialSummary GetFinancialSummary(int eventId)
@@ -77,7 +68,6 @@ namespace GatherUp.BL.services
             return new FinancialSummary(paidParticipants, totalIncome, vendors, totalExpenses, totalIncome - totalExpenses);
         }
 
-        // חישוב תקציב דינמי בשורה אחת - LINQ
         public decimal CalculateCurrentBalance(int eventId)
         {
             var ev = _eventRepo.GetById(eventId);
@@ -89,7 +79,6 @@ namespace GatherUp.BL.services
                 .Sum(v => v.AmountOwed);
         }
 
-        // דוח קבלות - SelectMany
         public IEnumerable<ReceiptSummary> GetReceiptReport(int eventId)
         {
             var ev = _eventRepo.GetById(eventId);
