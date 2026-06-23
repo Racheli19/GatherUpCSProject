@@ -40,4 +40,12 @@
     <AmountContributed>0</AmountContributed>
     <MailingPreferences>ChangesEventDetails newSurveys</MailingPreferences>
   </Participant>
+  <Participant id="6">
+    <Name>ציפי</Name>
+    <Email>tzipi9313@gmail.com</Email>
+    <IsAttending>true</IsAttending>
+    <HasPaid>true</HasPaid>
+    <AmountContributed>1</AmountContributed>
+    <MailingPreferences>ChangesEventDetails ManagerMessages newSurveys</MailingPreferences>
+  </Participant>
 </ArrayOfParticipant>

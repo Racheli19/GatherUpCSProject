@@ -66,6 +66,8 @@ namespace GatherUp.API
             builder.Services.AddAuthorization();
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddCors(options => options.AddDefaultPolicy(p =>
+                p.WithOrigins("http://localhost:5189").AllowAnyMethod().AllowAnyHeader()));
 
             // --- Swagger עם תמיכה ב-JWT ---
             builder.Services.AddSwaggerGen(c =>
@@ -96,7 +98,6 @@ namespace GatherUp.API
             // 1. Middleware גלובלי לניהול שגיאות
             app.UseMiddleware<ExceptionMiddleware>();
 
-            // 2. קבצים סטטיים לפני ניתוב
             app.UseStaticFiles();
 
             if (app.Environment.IsDevelopment())
@@ -105,7 +106,7 @@ namespace GatherUp.API
                 app.UseSwaggerUI();
             }
 
-            app.UseHttpsRedirection();
+            app.UseCors();
 
             // 3. Authentication לפני Authorization
             app.UseAuthentication();

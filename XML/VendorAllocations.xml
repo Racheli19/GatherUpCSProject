@@ -41,4 +41,10 @@
       </ReceiptDetails>
     </Receipts>
   </VendorAllocation>
+  <VendorAllocation id="4">
+    <Name>מישהו</Name>
+    <AmountOwed>3</AmountOwed>
+    <HasReceipt>false</HasReceipt>
+    <Receipts />
+  </VendorAllocation>
 </ArrayOfVendorAllocation>

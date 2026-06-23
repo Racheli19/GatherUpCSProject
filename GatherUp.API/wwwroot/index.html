@@ -22,8 +22,7 @@
     <div id="msg"></div>
     <label>אימייל</label>
     <input type="email" id="email" placeholder="your@email.com">
-    <label>סיסמה (לא נדרש)</label>
-    <input type="password" id="password" placeholder="כלשהי">
+
     <button onclick="login()">כניסה</button>
 </div>
 
@@ -37,7 +36,7 @@
         const res = await fetch(`${API}/api/auth/login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password: document.getElementById('password').value })
+            body: JSON.stringify({ email, password: '' })
         });
 
         if (!res.ok) return showMsg('אימייל לא נמצא במערכת', 'error');

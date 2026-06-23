@@ -67,6 +67,13 @@ namespace GatherUp.API.Controllers
             return Ok(host);
         }
 
+        [AllowAnonymous]
+        [HttpGet("hosts")]
+        public IActionResult GetAllHosts()
+        {
+            return Ok(_hostRepo.GetAll());
+        }
+
         [HttpPut("host/{id}")]
         public IActionResult UpdateHost(int id, [FromBody] EventHost host)
         {

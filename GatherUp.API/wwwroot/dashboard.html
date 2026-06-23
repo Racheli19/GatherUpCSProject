@@ -32,7 +32,9 @@
         <input type="text" id="newLocation">
         <label>מחיר לאדם (₪)</label>
         <input type="number" id="newPrice">
-        <button onclick="createEvent()">צור</button>
+        <label>בעל האירוע (מארח)</label>
+        <select id="newHost"></select>
+        <button onclick="submitCreateEvent()">צור</button>
         <button class="secondary" onclick="document.getElementById('createForm').style.display='none'">ביטול</button>
     </div>
 
@@ -55,6 +57,14 @@
             ...options,
             headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', ...(options.headers || {}) }
         });
+    }
+
+    async function loadHosts() {
+        const res = await fetch(`${API}/api/person/hosts`);
+        const hosts = await res.json();
+        const sel = document.getElementById('newHost');
+        sel.innerHTML = '<option value="0">-- ללא מארח --</option>' +
+            hosts.map(h => `<option value="${h.id}">${h.name}</option>`).join('');
     }
 
     async function loadEvents() {
@@ -85,12 +95,18 @@
         `).join('');
     }
 
-    async function createEvent() {
+    async function submitCreateEvent() {
+        const dateVal = document.getElementById('newDate').value;
+        if (!document.getElementById('newName').value || !dateVal) {
+            document.getElementById('createMsg').innerHTML = '<div class="msg error">נא למלא שם ותאריך</div>';
+            return;
+        }
         const body = {
             name: document.getElementById('newName').value,
-            date: new Date(document.getElementById('newDate').value).toISOString(),
+            date: new Date(dateVal).toISOString(),
             location: document.getElementById('newLocation').value,
-            price: parseFloat(document.getElementById('newPrice').value),
+            price: parseFloat(document.getElementById('newPrice').value) || 0,
+            hostId: parseInt(document.getElementById('newHost').value) || 0,
             participantIds: [], supplierIds: [], pollIds: []
         };
 
@@ -107,6 +123,7 @@
 
     function showCreateForm() {
         document.getElementById('createForm').style.display = 'block';
+        loadHosts();
     }
 
     function logout() {

@@ -168,4 +168,19 @@
       </PollQuestionOfString>
     </Questions>
   </Poll>
+  <Poll id="6">
+    <Name>עייפות בע"מ</Name>
+    <ClosingDate>2026-02-07T09:11:00Z</ClosingDate>
+    <Questions>
+      <PollQuestionOfString id="1">
+        <QuestionText>עד כמה זה מעייף לעבוד בלילה?</QuestionText>
+        <Options>
+          <string>חחחחחחחח</string>
+          <string>חחחחפפפשששש</string>
+          <string>זה בסדר</string>
+        </Options>
+        <Votes />
+      </PollQuestionOfString>
+    </Questions>
+  </Poll>
 </ArrayOfPoll>
