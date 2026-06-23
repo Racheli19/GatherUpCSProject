@@ -28,8 +28,6 @@ namespace GatherUp.BL.services
             _notifier = notifier;
         }
 
-        // מסך 3a / 5b - כפתור "סמן ששולם"
-        // מפעיל event - EventManagerService מאזין ושולח מייל למנהל
         public void RegisterPayment(int participantId, decimal amount)
         {
             var participant = _participantRepo.GetById(participantId);
@@ -41,14 +39,13 @@ namespace GatherUp.BL.services
 
             var ev = _eventRepo.GetAll()
                 .FirstOrDefault(e => e.ParticipantIds.Any(id => id == participantId));
-            if (ev == null) return;
+            if (ev == null) throw new NotFoundException("Event", participantId);
 
             var manager = _managerRepo.GetById(ev.ManagerId);
             var data = new EventNotificationData(ev.Id, ev.Name, participant.Id, participant.Name, participant.Email, manager.Email);
             _notifier.RaisePaymentMade(data);
         }
 
-        // מסך 3g - כפתור "שלח תזכורת לשלם"
         public void SendPaymentReminders(int eventId, string bankDetails)
         {
             if (string.IsNullOrWhiteSpace(bankDetails)) throw new ValidationException("Bank details cannot be empty");
