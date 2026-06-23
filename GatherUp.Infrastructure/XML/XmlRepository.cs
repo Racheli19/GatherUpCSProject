@@ -48,10 +48,11 @@ namespace GatherUp.Infrastructure.XML
             var list = XMLSerializer.LoadFromFile<List<T>>(xmlfilePath);
             int index = list.FindIndex(x => x.Id == entity.Id);
 
-            if (index != -1)
-            {
-                list[index] = entity;
-            }
+            
+            if (index == -1) 
+                throw new NotFoundException(typeof(T).Name, entity.Id);
+          list[index] = entity;
+            
             XMLSerializer.SaveToFile<List<T>>(xmlfilePath, list);
 
 
