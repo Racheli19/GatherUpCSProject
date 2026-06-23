@@ -30,17 +30,14 @@ namespace GatherUp.API.Controllers
         [HttpPost("login")]
         public IActionResult Login([FromBody] LoginRequest request)
         {
-            // בדוק אם הוא מנהל קיים
             var manager = _managerRepo.GetAll().FirstOrDefault(m => m.Email == request.Email);
             if (manager != null)
                 return Ok(new { token = GenerateToken(manager.Id, manager.Name, "Manager"), managerId = manager.Id });
 
-            // בדוק אם הוא מארח קיים
             var host = _hostRepo.GetAll().FirstOrDefault(h => h.Email == request.Email);
             if (host != null)
                 return Ok(new { token = GenerateToken(host.Id, host.Name, "Manager"), managerId = host.Id });
 
-            // משתמש חדש — צור EventManager
             var name = string.IsNullOrWhiteSpace(request.Name) ? request.Email : request.Name;
             var newManager = new EventManager { Name = name, Email = request.Email };
             _managerRepo.Add(newManager);

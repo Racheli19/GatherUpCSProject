@@ -22,7 +22,6 @@ namespace GatherUp.API.Controllers
             _eventManagerService = eventManagerService;
         }
 
-        // דוח פיננסי - רק מנהל האירוע
         [HttpGet("summary/{eventId}")]
         public IActionResult GetSummary(int eventId)
         {
@@ -36,7 +35,6 @@ namespace GatherUp.API.Controllers
             return Ok(summary);
         }
 
-        // יתרה נוכחית - רק מנהל האירוע
         [HttpGet("balance/{eventId}")]
         public IActionResult GetBalance(int eventId)
         {
@@ -50,7 +48,6 @@ namespace GatherUp.API.Controllers
             return Ok(new { balance });
         }
 
-        // רישום תשלום משתתף - רק מנהל האירוע
         [HttpPost("payment/{eventId}/{participantId}")]
         public IActionResult RegisterPayment(int eventId, int participantId, [FromBody] PaymentRequest request)
         {
@@ -64,7 +61,6 @@ namespace GatherUp.API.Controllers
             return NoContent();
         }
 
-        // שליחת תזכורות תשלום - רק מנהל האירוע
         [HttpPost("reminders/{eventId}")]
         public IActionResult SendReminders(int eventId, [FromBody] ReminderRequest request)
         {
@@ -78,7 +74,6 @@ namespace GatherUp.API.Controllers
             return Ok();
         }
 
-        // הוספת ספק לאירוע - רק מנהל האירוע
         [HttpPost("vendor/{eventId}")]
         public IActionResult AddVendor(int eventId, [FromBody] VendorAllocation vendor)
         {
@@ -92,7 +87,6 @@ namespace GatherUp.API.Controllers
             return Ok();
         }
 
-        // עדכון חוב לספק - רק מנהל האירוע
         [HttpPut("vendor/{eventId}/{vendorId}/debt")]
         public IActionResult AddDebt(int eventId, int vendorId, [FromBody] DebtRequest request)
         {
@@ -106,7 +100,6 @@ namespace GatherUp.API.Controllers
             return NoContent();
         }
 
-        // רשימת ספקים - רק מנהל האירוע
         [HttpGet("vendors/{eventId}")]
         public IActionResult GetVendors(int eventId)
         {

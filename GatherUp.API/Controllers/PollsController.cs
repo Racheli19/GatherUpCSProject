@@ -20,7 +20,6 @@ namespace GatherUp.API.Controllers
             _eventManagerService = eventManagerService;
         }
 
-        // יצירת סקר - רק מנהל האירוע
         [HttpPost("create/{eventId}")]
         public IActionResult CreatePoll(int eventId, [FromBody] CreatePollRequest request)
         {
@@ -38,7 +37,6 @@ namespace GatherUp.API.Controllers
             return Ok();
         }
 
-        // הצבעה בסקר - כל משתמש מחובר
         [HttpPost("{pollId}/vote")]
         public IActionResult SubmitVote(int pollId, [FromBody] VoteRequest request)
         {
@@ -48,7 +46,6 @@ namespace GatherUp.API.Controllers
             return NoContent();
         }
 
-        // תוצאות סקר - כל אחד
         [AllowAnonymous]
         [HttpGet("{pollId}/results")]
         public IActionResult GetResults(int pollId)
@@ -57,7 +54,6 @@ namespace GatherUp.API.Controllers
             return Ok(results);
         }
 
-        // מידע בסיסי על סקר כולל תאריך סגירה
         [AllowAnonymous]
         [HttpGet("{pollId}")]
         public IActionResult GetPoll(int pollId)
@@ -72,7 +68,6 @@ namespace GatherUp.API.Controllers
             });
         }
 
-        // הבחירות של משתמש ספציפי בסקר
         [HttpGet("{pollId}/my-votes")]
         public IActionResult GetMyVotes(int pollId, [FromQuery] int? asParticipant)
         {

@@ -18,7 +18,6 @@ namespace GatherUp.API.Controllers
             _eventManagerService = eventManagerService;
         }
 
-        // כל אחד יכול לראות פרטי אירוע
         [AllowAnonymous]
         [HttpGet("{id}")]
         public IActionResult GetEvent(int id)
@@ -27,7 +26,6 @@ namespace GatherUp.API.Controllers
             return Ok(ev);
         }
 
-        // כל אחד יכול לראות אירועים של מנהל
         [AllowAnonymous]
         [HttpGet("by-manager/{managerId}")]
         public IActionResult GetEventsByManager(int managerId)
@@ -36,7 +34,6 @@ namespace GatherUp.API.Controllers
             return Ok(events);
         }
 
-        // אירועים שמשתמש משתתף בהם
         [AllowAnonymous]
         [HttpGet("by-participant/{participantId}")]
         public IActionResult GetEventsByParticipant(int participantId)
@@ -45,7 +42,6 @@ namespace GatherUp.API.Controllers
             return Ok(events);
         }
 
-        // יצירת אירוע - כל משתמש מחובר
         [HttpPost]
         public IActionResult CreateEvent([FromBody] Event newEvent)
         {
@@ -55,7 +51,6 @@ namespace GatherUp.API.Controllers
             return CreatedAtAction(nameof(GetEvent), new { id = newEvent.Id }, newEvent);
         }
 
-        // עריכת אירוע - רק המנהל שיצר אותו
         [HttpPut("{id}")]
         public IActionResult UpdateEvent(int id, [FromBody] Event updatedEvent)
         {
@@ -70,7 +65,6 @@ namespace GatherUp.API.Controllers
             return NoContent();
         }
 
-        // שליחת הודעה למשתתפים - רק המנהל שלהם
         [HttpPost("{id}/message")]
         public IActionResult SendMessage(int id, [FromBody] MessageRequest request)
         {

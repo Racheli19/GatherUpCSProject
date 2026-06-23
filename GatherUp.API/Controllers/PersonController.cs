@@ -24,7 +24,6 @@ namespace GatherUp.API.Controllers
             _participantRepo = participantRepo;
         }
 
-        // הרשמה כמנהל חדש - פתוח לכולם
         [AllowAnonymous]
         [HttpPost("manager")]
         public IActionResult RegisterManager([FromBody] EventManager manager)
@@ -50,7 +49,6 @@ namespace GatherUp.API.Controllers
             return NoContent();
         }
 
-        // הרשמה כמארח חדש - פתוח לכולם
         [AllowAnonymous]
         [HttpPost("host")]
         public IActionResult RegisterHost([FromBody] EventHost host)

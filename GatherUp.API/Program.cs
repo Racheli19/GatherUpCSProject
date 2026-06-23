@@ -89,11 +89,8 @@ namespace GatherUp.API
 
             var app = builder.Build();
 
-            // אתחול EventNotificationService כדי שיתחיל להאזין לאירועים
             app.Services.GetRequiredService<EventNotificationService>();
 
-            // --- Pipeline ---
-            // 1. Middleware גלובלי לניהול שגיאות
             app.UseMiddleware<ExceptionMiddleware>();
 
             app.UseStaticFiles();
@@ -106,7 +103,6 @@ namespace GatherUp.API
 
             app.UseCors();
 
-            // 3. Authentication לפני Authorization
             app.UseAuthentication();
             app.UseAuthorization();
 

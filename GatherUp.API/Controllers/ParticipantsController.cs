@@ -20,7 +20,6 @@ namespace GatherUp.API.Controllers
             _eventManagerService = eventManagerService;
         }
 
-        // רשימת משתתפים לאירוע - רק מנהל האירוע
         [HttpGet("by-event/{eventId}")]
         public IActionResult GetParticipants(int eventId)
         {
@@ -34,7 +33,6 @@ namespace GatherUp.API.Controllers
             return Ok(participants);
         }
 
-        // הוספת משתתף לאירוע - רק מנהל האירוע
         [HttpPost("add-to-event/{eventId}")]
         public IActionResult AddParticipant(int eventId, [FromBody] Participant participant)
         {
@@ -48,7 +46,6 @@ namespace GatherUp.API.Controllers
             return Ok();
         }
 
-        // אישור הגעה - כל משתמש מחובר יכול לאשר את עצמו
         [HttpPut("{participantId}/rsvp")]
         public IActionResult ConfirmRsvp(int participantId, [FromBody] RsvpRequest request)
         {
@@ -56,7 +53,6 @@ namespace GatherUp.API.Controllers
             return NoContent();
         }
 
-        // עדכון העדפות דיוור
         [HttpPut("{participantId}/mailing-preferences")]
         public IActionResult UpdateMailingPreferences(int participantId, [FromBody] MailingPreferences preferences)
         {
