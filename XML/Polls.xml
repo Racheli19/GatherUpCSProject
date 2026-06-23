@@ -146,12 +146,12 @@
         </Options>
         <Votes>
           <VoteOfString>
-            <ParticipantId>4</ParticipantId>
-            <Choice>Escape Room</Choice>
-          </VoteOfString>
-          <VoteOfString>
             <ParticipantId>5</ParticipantId>
             <Choice>Hiking</Choice>
+          </VoteOfString>
+          <VoteOfString>
+            <ParticipantId>4</ParticipantId>
+            <Choice>Cooking Class</Choice>
           </VoteOfString>
         </Votes>
       </PollQuestionOfString>

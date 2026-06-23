@@ -8,15 +8,18 @@ namespace GatherUp.BL.services
     {
         private readonly IRepository<Participant> _participantRepo;
         private readonly IRepository<Event> _eventRepo;
+        private readonly IRepository<EventManager> _managerRepo;
         private readonly IEventNotifier _notifier;
 
         public ParticipantManager(
             IRepository<Participant> participantRepo,
             IRepository<Event> eventRepo,
+            IRepository<EventManager> managerRepo,
             IEventNotifier notifier)
         {
             _participantRepo = participantRepo;
             _eventRepo = eventRepo;
+            _managerRepo = managerRepo;
             _notifier = notifier;
         }
 
@@ -46,7 +49,15 @@ namespace GatherUp.BL.services
             _participantRepo.Update(participant);
 
             if (isAttending)
-                _notifier.RaiseRsvpConfirmed(participantId);
+            {
+                var ev = _eventRepo.GetAll()
+                    .FirstOrDefault(e => e.ParticipantIds.Any(id => id == participantId));
+                if (ev == null) return;
+
+                var manager = _managerRepo.GetById(ev.ManagerId);
+                var data = new EventNotificationData(ev.Id, ev.Name, participant.Id, participant.Name, participant.Email, manager.Email);
+                _notifier.RaiseRsvpConfirmed(data);
+            }
         }
 
         // מסך 3a - רשימת משתתפים

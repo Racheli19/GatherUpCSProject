@@ -63,7 +63,8 @@ namespace GatherUp.Tests
             var financeManager = new FinanceManager(participantRepo, vendorRepo, eventRepo, notifier, emailService);
             var vendorManager = new VendorManager(vendorRepo, eventRepo);
             var pollManager = new PollManager(pollRepo, eventRepo, notifier);
-            var eventManagerService = new EventManagerService(eventRepo, participantRepo, managerRepo, emailService, notifier);
+            var eventManagerService = new EventManagerService(eventRepo, participantRepo, managerRepo, emailService);
+            var eventNotificationService = new EventNotificationService(eventRepo, participantRepo, managerRepo, emailService, notifier);
 
             // ===== מסך: מנהל האירוע לוחץ על "צור סקר חדש" =====
             Console.WriteLine("\n=== יצירת סקר חדש ===");

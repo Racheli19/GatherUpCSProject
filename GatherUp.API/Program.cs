@@ -18,12 +18,10 @@ namespace GatherUp.API
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // נתיב לתיקיית ה-XML
             var xmlPath = Path.GetFullPath(
                 Path.Combine(AppContext.BaseDirectory, builder.Configuration["XmlPath"]!));
             Directory.CreateDirectory(xmlPath);
 
-            // --- רישום Repositories ---
             builder.Services.AddSingleton<IRepository<Event>>(_ => new XmlRepository<Event>(xmlPath));
             builder.Services.AddSingleton<IRepository<Participant>>(_ => new XmlRepository<Participant>(xmlPath));
             builder.Services.AddSingleton<IRepository<EventManager>>(_ => new XmlRepository<EventManager>(xmlPath));
@@ -32,21 +30,19 @@ namespace GatherUp.API
             builder.Services.AddSingleton<IRepository<Poll>>(_ => new XmlRepository<Poll>(xmlPath));
             builder.Services.AddSingleton<IRepository<ReceiptDetails>>(_ => new ReceiptXmlRepository(xmlPath));
 
-            // --- רישום שירותים ---
             builder.Services.AddSingleton<IEventNotifier, EventNotifier>();
             builder.Services.AddSingleton<IEmailService>(_ => 
                 new EmailService(
                     builder.Configuration["Email:SenderEmail"]!,
                     builder.Configuration["Email:AppPassword"]!));
 
-            // --- רישום BL Managers ---
             builder.Services.AddSingleton<EventManagerService>();
             builder.Services.AddSingleton<ParticipantManager>();
             builder.Services.AddSingleton<FinanceManager>();
             builder.Services.AddSingleton<PollManager>();
             builder.Services.AddSingleton<VendorManager>();
+            builder.Services.AddSingleton<EventNotificationService>();
 
-            // --- JWT Authentication ---
             var jwtKey = builder.Configuration["Jwt:Key"]!;
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 .AddJwtBearer(options =>
@@ -67,9 +63,8 @@ namespace GatherUp.API
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCors(options => options.AddDefaultPolicy(p =>
-                p.WithOrigins("http://localhost:5189").AllowAnyMethod().AllowAnyHeader()));
+                p.WithOrigins("http://localhost:5189", "https://localhost:7252").AllowAnyMethod().AllowAnyHeader()));
 
-            // --- Swagger עם תמיכה ב-JWT ---
             builder.Services.AddSwaggerGen(c =>
             {
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -93,6 +88,9 @@ namespace GatherUp.API
             });
 
             var app = builder.Build();
+
+            // אתחול EventNotificationService כדי שיתחיל להאזין לאירועים
+            app.Services.GetRequiredService<EventNotificationService>();
 
             // --- Pipeline ---
             // 1. Middleware גלובלי לניהול שגיאות

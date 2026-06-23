@@ -1,0 +1,66 @@
+using GatherUp.core.DO;
+using GatherUp.core.Interfaces;
+
+namespace GatherUp.BL.services
+{
+    public class EventNotificationService
+    {
+        private readonly IEmailService _emailService;
+        private readonly IRepository<Event> _eventRepo;
+        private readonly IRepository<Participant> _participantRepo;
+
+        public EventNotificationService(
+            IEmailService emailService,
+            IEventNotifier notifier,
+            IRepository<Event> eventRepo,
+            IRepository<Participant> participantRepo)
+        {
+            _emailService = emailService;
+            _eventRepo = eventRepo;
+            _participantRepo = participantRepo;
+
+            notifier.OnRsvpConfirmed += OnRsvpConfirmedHandler;
+            notifier.OnPaymentMade += OnPaymentMadeHandler;
+            notifier.OnPollAnswered += OnPollAnsweredHandler;
+            notifier.OnPollCreated += OnPollCreatedHandler;
+            notifier.OnEventDetailsChanged += OnEventDetailsChangedHandler;
+        }
+
+        private void OnRsvpConfirmedHandler(object sender, EventNotificationData data) =>
+            _emailService.SendEmail(
+                data.ManagerEmail,
+                $"RSVP Confirmed - {data.EventName}",
+                $"{data.ParticipantName} has confirmed attendance.");
+
+        private void OnPaymentMadeHandler(object sender, EventNotificationData data) =>
+            _emailService.SendEmail(
+                data.ManagerEmail,
+                $"Payment Received - {data.EventName}",
+                $"{data.ParticipantName} has made a payment.");
+
+        private void OnPollCreatedHandler(object sender, EventNotificationData data) =>
+            _emailService.SendEmail(
+                data.ParticipantEmail,
+                $"New Poll: {data.EventName}",
+                $"Hi {data.ParticipantName}, a new poll has been created for {data.EventName}. Please vote!");
+
+        private void OnPollAnsweredHandler(object sender, EventNotificationData data) =>
+            _emailService.SendEmail(
+                data.ManagerEmail,
+                $"New Poll Response - {data.EventName}",
+                $"A participant has submitted a new poll answer."); 
+
+        private void OnEventDetailsChangedHandler(object sender, int eventId)
+        {
+            var ev = _eventRepo.GetById(eventId);
+            _participantRepo.GetAll()
+                .Where(p => ev.ParticipantIds.Any(id => id == p.Id)
+                         && p.MailingPreferences.HasFlag(MailingPreferences.ChangesEventDetails))
+                .ToList()
+                .ForEach(p => _emailService.SendEmail(
+                    p.Email,
+                    $"Event Updated: {ev.Name}",
+                    $"Hi {p.Name}, details for {ev.Name} have changed."));
+        }
+    }
+}

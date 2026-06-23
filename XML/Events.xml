@@ -36,6 +36,7 @@
     <ParticipantIds>
       <int>4</int>
       <int>5</int>
+      <int>8</int>
     </ParticipantIds>
     <SupplierIds>
       <int>3</int>

@@ -10,6 +10,7 @@ namespace GatherUp.BL.services
         private readonly IRepository<Participant> _participantRepo;
         private readonly IRepository<VendorAllocation> _vendorRepo;
         private readonly IRepository<Event> _eventRepo;
+        private readonly IRepository<EventManager> _managerRepo;
         private readonly IEventNotifier _notifier;
         private readonly IEmailService _emailService;
 
@@ -17,15 +18,16 @@ namespace GatherUp.BL.services
             IRepository<Participant> participantRepo,
             IRepository<VendorAllocation> vendorRepo,
             IRepository<Event> eventRepo,
+            IRepository<EventManager> managerRepo,
             IEventNotifier notifier,
             IEmailService emailService)
         {
             _participantRepo = participantRepo;
             _vendorRepo = vendorRepo;
             _eventRepo = eventRepo;
+            _managerRepo = managerRepo;
             _notifier = notifier;
             _emailService = emailService;
-
         }
 
         // מסך 3a / 5b - כפתור "סמן ששולם"
@@ -39,7 +41,13 @@ namespace GatherUp.BL.services
             participant.AmountContributed = amount;
             _participantRepo.Update(participant);
 
-            _notifier.RaisePaymentMade(participantId);
+            var ev = _eventRepo.GetAll()
+                .FirstOrDefault(e => e.ParticipantIds.Any(id => id == participantId));
+            if (ev == null) return;
+
+            var manager = _managerRepo.GetById(ev.ManagerId);
+            var data = new EventNotificationData(ev.Id, ev.Name, participant.Id, participant.Name, participant.Email, manager.Email);
+            _notifier.RaisePaymentMade(data);
         }
 
         // מסך 3g - כפתור "שלח תזכורת לשלם"

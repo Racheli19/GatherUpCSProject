@@ -56,4 +56,12 @@
     <AmountContributed>0</AmountContributed>
     <MailingPreferences>None</MailingPreferences>
   </Participant>
+  <Participant id="8">
+    <Name>רבקה</Name>
+    <Email>tz313@gmail.com</Email>
+    <IsAttending xsi:nil="true" />
+    <HasPaid>false</HasPaid>
+    <AmountContributed>0</AmountContributed>
+    <MailingPreferences>None</MailingPreferences>
+  </Participant>
 </ArrayOfParticipant>

@@ -9,12 +9,21 @@ namespace GatherUp.BL.services
     {
         private readonly IRepository<Poll> _pollRepo;
         private readonly IRepository<Event> _eventRepo;
+        private readonly IRepository<Participant> _participantRepo;
+        private readonly IRepository<EventManager> _managerRepo;
         private readonly IEventNotifier _notifier;
 
-        public PollManager(IRepository<Poll> pollRepo, IRepository<Event> eventRepo, IEventNotifier notifier)
+        public PollManager(
+            IRepository<Poll> pollRepo,
+            IRepository<Event> eventRepo,
+            IRepository<Participant> participantRepo,
+            IRepository<EventManager> managerRepo,
+            IEventNotifier notifier)
         {
             _pollRepo = pollRepo;
             _eventRepo = eventRepo;
+            _participantRepo = participantRepo;
+            _managerRepo = managerRepo;
             _notifier = notifier;
         }
 
@@ -39,8 +48,16 @@ namespace GatherUp.BL.services
             ev.PollIds.Add(poll.Id);
             _eventRepo.Update(ev);
 
-            // מפעיל event - EventManagerService מאזין ושולח מייל למשתתפים שביקשו
-            _notifier.RaisePollCreated(poll.Id);
+            var manager = _managerRepo.GetById(ev.ManagerId);
+            var participants = _participantRepo.GetAll()
+                .Where(p => ev.ParticipantIds.Any(id => id == p.Id)
+                         && p.MailingPreferences.HasFlag(MailingPreferences.newSurveys));
+
+            foreach (var participant in participants)
+            {
+                var data = new EventNotificationData(ev.Id, ev.Name, participant.Id, participant.Name, participant.Email, manager.Email);
+                _notifier.RaisePollCreated(data);
+            }
         }
 
         public void SubmitVote(int pollId, int questionId, int participantId, string choice)
@@ -58,8 +75,14 @@ namespace GatherUp.BL.services
             question.Votes.Add(new PollQuestion<string>.Vote { ParticipantId = participantId, Choice = choice });
             _pollRepo.Update(poll);
 
-            // מפעיל event - EventManagerService מאזין ושולח מייל למנהל
-            _notifier.RaisePollAnswered(participantId);
+            var ev = _eventRepo.GetAll()
+                .FirstOrDefault(e => e.PollIds.Any(id => id == pollId));
+            if (ev == null) return;
+
+            var participant = _participantRepo.GetById(participantId);
+            var manager = _managerRepo.GetById(ev.ManagerId);
+            var data = new EventNotificationData(ev.Id, ev.Name, participant.Id, participant.Name, participant.Email, manager.Email);
+            _notifier.RaisePollAnswered(data);
         }
 
         public List<PollQuestionResult> GetPollResults(int pollId)
