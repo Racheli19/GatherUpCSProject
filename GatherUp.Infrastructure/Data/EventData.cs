@@ -18,26 +18,24 @@ namespace GatherUp.Infrastructure.Data
                 Location = "Tel Aviv",
                 Price = 200,
 
-                ParticipantIds = new List<int>
-                {
-                    1,
-                    2,
-                    3
-                },
-
+                ParticipantIds = new List<int> { 1, 2, 3 },
                 ManagerId = 1,
-                HostId = 2,
+                HostId = 1,
+                SupplierIds = new List<int> { 1 },
+                PollIds = new List<int> { 1, 2 }
+            },
+            new Event
+            {
+                Name = "Summer Team Gathering",
+                Date = new DateTime(2026, 8, 20),
+                Location = "Haifa",
+                Price = 150,
 
-                SupplierIds = new List<int>
-                {
-                    1
-                },
-
-                PollIds = new List<int>
-                {
-                    1,
-                    2
-                }
+                ParticipantIds = new List<int> { 1, 4 },
+                ManagerId = 2,
+                HostId = 1,
+                SupplierIds = new List<int> { 2 },
+                PollIds = new List<int> { 3 }
             }
         };
     }
