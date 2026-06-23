@@ -30,7 +30,7 @@
         <label>תאריך סגירה</label>
         <input type="datetime-local" id="pollClosing">
         <div id="questionsContainer">
-            <div class="question-block" data-index="0">
+            <div class="question-block">
                 <label>שאלה 1</label>
                 <input type="text" placeholder="טקסט השאלה" class="q-text">
                 <label>אפשרויות (אחת בשורה)</label>
@@ -68,9 +68,8 @@
         const evRes = await fetch(`${API}/api/events/${eventId}`);
         const ev = await evRes.json();
 
-        if (ev.managerId === userId) {
+        if (ev.managerId === userId)
             document.getElementById('createPollBtn').style.display = 'inline-block';
-        }
 
         if (!ev.pollIds?.length) {
             document.getElementById('pollsList').innerHTML = '<div class="card"><p style="color:#888">אין סקרים עדיין</p></div>';
@@ -82,44 +81,39 @@
 
         for (const pollId of ev.pollIds) {
             const res = await fetch(`${API}/api/polls/${pollId}/results`);
-            const poll = await res.json();
-            container.appendChild(renderPoll(poll));
+            const questions = await res.json(); // List<PollQuestionResult>
+            container.appendChild(renderPoll(pollId, questions));
         }
     }
 
-    function renderPoll(poll) {
+    function renderPoll(pollId, questions) {
         const card = document.createElement('div');
         card.className = 'card';
-        const isOpen = new Date(poll.closingDate) > new Date();
-
         card.innerHTML = `
-            <h3>${poll.name} <span class="badge ${isOpen ? 'green' : 'gray'}">${isOpen ? 'פתוח' : 'סגור'}</span></h3>
-            <p style="color:#888;font-size:0.85rem">סגירה: ${new Date(poll.closingDate).toLocaleDateString('he-IL')}</p>
-            <div id="questions-${poll.id}">
-                ${poll.questions.map(q => renderQuestion(poll.id, q, isOpen)).join('')}
-            </div>
+            <h3>סקר #${pollId}</h3>
+            ${questions.map(q => renderQuestion(pollId, q)).join('')}
         `;
         return card;
     }
 
-    function renderQuestion(pollId, q, isOpen) {
-        const total = q.results ? Object.values(q.results).reduce((a, b) => a + b, 0) : 0;
-
-        const optionsHtml = q.options.map(opt => {
-            const count = q.results?.[opt] || 0;
-            const pct = total ? Math.round(count / total * 100) : 0;
-            return `
-                <div style="margin:8px 0">
-                    ${isOpen ? `<button onclick="vote(${pollId}, ${q.id}, '${opt}')" class="secondary" style="margin-bottom:4px">${opt}</button>` : `<strong>${opt}</strong>`}
-                    <div style="background:#eee;border-radius:4px;height:8px;margin-top:4px">
-                        <div style="background:#1a73e8;width:${pct}%;height:8px;border-radius:4px"></div>
-                    </div>
-                    <small style="color:#888">${count} הצבעות (${pct}%)</small>
+    function renderQuestion(pollId, q) {
+        const optionsHtml = Object.entries(q.percentages).map(([opt, pct]) => `
+            <div style="margin:8px 0">
+                <button onclick="vote(${pollId}, ${q.questionId}, '${opt}')" class="secondary">${opt}</button>
+                <div style="background:#eee;border-radius:4px;height:8px;margin-top:6px">
+                    <div style="background:#1a73e8;width:${pct.toFixed(0)}%;height:8px;border-radius:4px"></div>
                 </div>
-            `;
-        }).join('');
+                <small style="color:#888">${pct.toFixed(1)}%</small>
+            </div>
+        `).join('');
 
-        return `<div style="margin-top:16px"><p><strong>${q.questionText}</strong></p>${optionsHtml}</div>`;
+        return `
+            <div style="margin-top:20px;border-top:1px solid #eee;padding-top:16px">
+                <p><strong>${q.questionText}</strong></p>
+                ${optionsHtml}
+                <p style="color:#888;font-size:0.85rem;margin-top:8px">🏆 מוביל: <strong>${q.winner}</strong></p>
+            </div>
+        `;
     }
 
     async function vote(pollId, questionId, choice) {

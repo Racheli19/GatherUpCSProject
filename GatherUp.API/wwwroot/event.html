@@ -20,10 +20,22 @@
     <!-- פרטי אירוע -->
     <div class="card" id="eventDetails"></div>
 
+    <!-- עריכת אירוע (מנהל בלבד) -->
+    <div id="editForm" class="card" style="display:none">
+        <h3>עריכת אירוע</h3>
+        <div id="editMsg"></div>
+        <label>שם האירוע</label><input type="text" id="editName">
+        <label>תאריך</label><input type="datetime-local" id="editDate">
+        <label>מיקום</label><input type="text" id="editLocation">
+        <label>מחיר לאדם (₪)</label><input type="number" id="editPrice">
+        <button onclick="saveEvent()">שמור</button>
+        <button class="secondary" onclick="document.getElementById('editForm').style.display='none'">ביטול</button>
+    </div>
+
     <!-- משתתפים -->
     <div class="card">
         <h2>👥 משתתפים</h2>
-        <button onclick="toggleAddParticipant()">+ הוסף משתתף</button>
+        <button id="addParticipantBtn" onclick="toggleAddParticipant()" style="display:none">+ הוסף משתתף</button>
 
         <div id="addParticipantForm" style="display:none; margin-top:16px">
             <div id="addPartMsg"></div>
@@ -35,8 +47,8 @@
         <div id="participantsList" style="margin-top:16px"></div>
     </div>
 
-    <!-- שליחת הודעה -->
-    <div class="card">
+    <!-- שליחת הודעה (מנהל בלבד) -->
+    <div class="card" id="messageCard" style="display:none">
         <h2>📢 שלח הודעה למשתתפים</h2>
         <div id="msgResult"></div>
         <label>נושא</label><input type="text" id="msgSubject">
@@ -50,8 +62,8 @@
         <button onclick="window.location.href='polls.html?eventId='+eventId">נהל סקרים</button>
     </div>
 
-    <!-- ניהול פיננסי -->
-    <div class="card">
+    <!-- ניהול פיננסי (מנהל בלבד) -->
+    <div class="card" id="financialCard" style="display:none">
         <h2>💰 ניהול פיננסי</h2>
         <button onclick="window.location.href='financial.html?eventId='+eventId">פתח ניהול פיננסי</button>
     </div>
@@ -61,12 +73,14 @@
 <script>
     const API = 'http://localhost:5189';
     const token = localStorage.getItem('token');
-    const userId = localStorage.getItem('userId');
+    const userId = parseInt(localStorage.getItem('userId'));
     if (!token) window.location.href = 'index.html';
 
     const params = new URLSearchParams(window.location.search);
     const eventId = params.get('id');
     if (!eventId) window.location.href = 'dashboard.html';
+
+    let currentEvent = null;
 
     async function authFetch(url, options = {}) {
         return fetch(url, {
@@ -77,14 +91,50 @@
 
     async function loadEvent() {
         const res = await fetch(`${API}/api/events/${eventId}`);
-        const e = await res.json();
+        currentEvent = await res.json();
+        const e = currentEvent;
+        const isManager = e.managerId === userId;
+
         document.title = `GatherUp — ${e.name}`;
         document.getElementById('eventDetails').innerHTML = `
             <h2>🎉 ${e.name}</h2>
             <p>📅 ${new Date(e.date).toLocaleDateString('he-IL')}</p>
             <p>📍 ${e.location}</p>
             <p>💰 ₪${e.price} לאדם</p>
+            ${isManager ? `<button style="margin-top:12px" onclick="showEditForm()">✏️ ערוך אירוע</button>` : ''}
         `;
+
+        if (isManager) {
+            document.getElementById('addParticipantBtn').style.display = 'inline-block';
+            document.getElementById('messageCard').style.display = 'block';
+            document.getElementById('financialCard').style.display = 'block';
+        }
+    }
+
+    function showEditForm() {
+        const e = currentEvent;
+        document.getElementById('editName').value = e.name;
+        document.getElementById('editDate').value = new Date(e.date).toISOString().slice(0, 16);
+        document.getElementById('editLocation').value = e.location;
+        document.getElementById('editPrice').value = e.price;
+        document.getElementById('editForm').style.display = 'block';
+    }
+
+    async function saveEvent() {
+        const body = {
+            ...currentEvent,
+            name: document.getElementById('editName').value,
+            date: new Date(document.getElementById('editDate').value).toISOString(),
+            location: document.getElementById('editLocation').value,
+            price: parseFloat(document.getElementById('editPrice').value)
+        };
+        const res = await authFetch(`${API}/api/events/${eventId}`, { method: 'PUT', body: JSON.stringify(body) });
+        if (res.ok || res.status === 204) {
+            document.getElementById('editForm').style.display = 'none';
+            loadEvent();
+        } else {
+            document.getElementById('editMsg').innerHTML = '<div class="msg error">שגיאה בשמירה</div>';
+        }
     }
 
     async function loadParticipants() {
@@ -106,6 +156,7 @@
                         <td>₪${p.amountContributed}</td>
                         <td>
                             <button onclick="registerPayment(${p.id})">רשום תשלום</button>
+                            <a href="participant.html?eventId=${eventId}&participantId=${p.id}"><button class="secondary">דף משתתף</button></a>
                         </td>
                     </tr>
                 `).join('')}
