@@ -18,12 +18,12 @@
             <Choice>2026-07-15</Choice>
           </VoteOfString>
           <VoteOfString>
-            <ParticipantId>2</ParticipantId>
-            <Choice>2026-07-15</Choice>
-          </VoteOfString>
-          <VoteOfString>
             <ParticipantId>3</ParticipantId>
             <Choice>Jerusalem</Choice>
+          </VoteOfString>
+          <VoteOfString>
+            <ParticipantId>2</ParticipantId>
+            <Choice>Tel Aviv</Choice>
           </VoteOfString>
         </Votes>
       </PollQuestionOfString>
