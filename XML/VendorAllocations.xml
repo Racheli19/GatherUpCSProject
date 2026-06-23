@@ -1,55 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ArrayOfVendorAllocation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <VendorAllocation id="1">
-    <Name>Event Catering Ltd</Name>
-    <AmountOwed>1500</AmountOwed>
-    <HasReceipt>true</HasReceipt>
-    <Receipts>
-      <ReceiptDetails>
-        <Id>1</Id>
-        <ReceiptNumber>RCP-001</ReceiptNumber>
-        <Amount>500</Amount>
-        <Date>2026-06-01T00:00:00</Date>
-        <FilePath />
-      </ReceiptDetails>
-      <ReceiptDetails>
-        <Id>2</Id>
-        <ReceiptNumber>RCP-002</ReceiptNumber>
-        <Amount>1000</Amount>
-        <Date>2026-06-10T00:00:00</Date>
-        <FilePath />
-      </ReceiptDetails>
-    </Receipts>
-  </VendorAllocation>
-  <VendorAllocation id="2">
-    <Name>Sound &amp; Light Pro</Name>
-    <AmountOwed>800</AmountOwed>
-    <HasReceipt>false</HasReceipt>
-    <Receipts />
-  </VendorAllocation>
-  <VendorAllocation id="3">
-    <Name>Decoration Studio</Name>
-    <AmountOwed>600</AmountOwed>
-    <HasReceipt>true</HasReceipt>
-    <Receipts>
-      <ReceiptDetails>
-        <Id>3</Id>
-        <ReceiptNumber>RCP-003</ReceiptNumber>
-        <Amount>600</Amount>
-        <Date>2026-05-25T00:00:00</Date>
-        <FilePath />
-      </ReceiptDetails>
-    </Receipts>
-  </VendorAllocation>
-  <VendorAllocation id="4">
-    <Name>מישהו</Name>
-    <AmountOwed>3</AmountOwed>
-    <HasReceipt>false</HasReceipt>
-    <Receipts />
-  </VendorAllocation>
-  <VendorAllocation id="5">
-    <Name>יעל</Name>
-    <AmountOwed>1222</AmountOwed>
+    <Name>לוי</Name>
+    <AmountOwed>64</AmountOwed>
     <HasReceipt>false</HasReceipt>
     <Receipts />
   </VendorAllocation>

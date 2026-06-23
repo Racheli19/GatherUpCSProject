@@ -1,192 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ArrayOfPoll xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Poll id="1">
-    <Name>Initial Event Poll</Name>
-    <Description>Collecting initial preferences for the event</Description>
-    <ClosingDate>2026-07-01T00:00:00</ClosingDate>
-    <Questions>
-      <PollQuestionOfString id="0">
-        <QuestionText>What date do you prefer for the event?</QuestionText>
-        <Options>
-          <string>2026-07-10</string>
-          <string>2026-07-15</string>
-          <string>2026-07-20</string>
-        </Options>
-        <Votes>
-          <VoteOfString>
-            <ParticipantId>1</ParticipantId>
-            <Choice>2026-07-15</Choice>
-          </VoteOfString>
-          <VoteOfString>
-            <ParticipantId>3</ParticipantId>
-            <Choice>Jerusalem</Choice>
-          </VoteOfString>
-          <VoteOfString>
-            <ParticipantId>2</ParticipantId>
-            <Choice>Tel Aviv</Choice>
-          </VoteOfString>
-        </Votes>
-      </PollQuestionOfString>
-      <PollQuestionOfString id="0">
-        <QuestionText>Preferred location?</QuestionText>
-        <Options>
-          <string>Tel Aviv</string>
-          <string>Jerusalem</string>
-          <string>Haifa</string>
-        </Options>
-        <Votes>
-          <VoteOfString>
-            <ParticipantId>1</ParticipantId>
-            <Choice>Tel Aviv</Choice>
-          </VoteOfString>
-          <VoteOfString>
-            <ParticipantId>2</ParticipantId>
-            <Choice>Haifa</Choice>
-          </VoteOfString>
-        </Votes>
-      </PollQuestionOfString>
-    </Questions>
-  </Poll>
-  <Poll id="2">
-    <Name>Post Event Feedback</Name>
-    <Description>Feedback after the event</Description>
-    <ClosingDate>2026-08-01T00:00:00</ClosingDate>
-    <Questions>
-      <PollQuestionOfString id="0">
-        <QuestionText>How satisfied are you?</QuestionText>
-        <Options>
-          <string>Very satisfied</string>
-          <string>Satisfied</string>
-          <string>Neutral</string>
-          <string>Dissatisfied</string>
-        </Options>
-        <Votes>
-          <VoteOfString>
-            <ParticipantId>1</ParticipantId>
-            <Choice>Very satisfied</Choice>
-          </VoteOfString>
-          <VoteOfString>
-            <ParticipantId>2</ParticipantId>
-            <Choice>Satisfied</Choice>
-          </VoteOfString>
-          <VoteOfString>
-            <ParticipantId>3</ParticipantId>
-            <Choice>No</Choice>
-          </VoteOfString>
-        </Votes>
-      </PollQuestionOfString>
-      <PollQuestionOfString id="0">
-        <QuestionText>Would you attend again?</QuestionText>
-        <Options>
-          <string>Yes</string>
-          <string>No</string>
-        </Options>
-        <Votes>
-          <VoteOfString>
-            <ParticipantId>1</ParticipantId>
-            <Choice>Yes</Choice>
-          </VoteOfString>
-        </Votes>
-      </PollQuestionOfString>
-    </Questions>
-  </Poll>
-  <Poll id="3">
-    <Name>Food Preferences</Name>
-    <ClosingDate>2026-08-01T00:00:00</ClosingDate>
+    <Name>מה נלבש?</Name>
+    <ClosingDate>2026-06-30T17:13:00Z</ClosingDate>
     <Questions>
       <PollQuestionOfString id="1">
-        <QuestionText>What food do you prefer?</QuestionText>
+        <QuestionText>מה נלבש היום????</QuestionText>
         <Options>
-          <string>Meat</string>
-          <string>Fish</string>
-          <string>Vegan</string>
+          <string>שמלה</string>
+          <string>חולצה</string>
+          <string>פיגמה</string>
         </Options>
         <Votes>
           <VoteOfString>
-            <ParticipantId>1</ParticipantId>
-            <Choice>Meat</Choice>
-          </VoteOfString>
-          <VoteOfString>
             <ParticipantId>2</ParticipantId>
-            <Choice>Vegan</Choice>
-          </VoteOfString>
-          <VoteOfString>
-            <ParticipantId>3</ParticipantId>
-            <Choice>Meat</Choice>
+            <Choice>פיגמה</Choice>
           </VoteOfString>
         </Votes>
       </PollQuestionOfString>
       <PollQuestionOfString id="2">
-        <QuestionText>Any allergies?</QuestionText>
-        <Options>
-          <string>None</string>
-          <string>Gluten</string>
-          <string>Dairy</string>
-        </Options>
-        <Votes>
-          <VoteOfString>
-            <ParticipantId>3</ParticipantId>
-            <Choice>Gluten</Choice>
-          </VoteOfString>
-        </Votes>
+        <QuestionText />
+        <Options />
+        <Votes />
       </PollQuestionOfString>
     </Questions>
   </Poll>
-  <Poll id="4">
-    <Name>Team Building Activities</Name>
-    <Description>Vote for preferred activities</Description>
-    <ClosingDate>2026-09-01T00:00:00</ClosingDate>
+  <Poll id="2">
+    <Name>מה היה?</Name>
+    <ClosingDate>2026-07-08T17:21:00Z</ClosingDate>
     <Questions>
       <PollQuestionOfString id="1">
-        <QuestionText>Which activity do you prefer?</QuestionText>
+        <QuestionText>מה יהיה?</QuestionText>
         <Options>
-          <string>Hiking</string>
-          <string>Escape Room</string>
-          <string>Cooking Class</string>
-        </Options>
-        <Votes>
-          <VoteOfString>
-            <ParticipantId>5</ParticipantId>
-            <Choice>Hiking</Choice>
-          </VoteOfString>
-          <VoteOfString>
-            <ParticipantId>4</ParticipantId>
-            <Choice>Cooking Class</Choice>
-          </VoteOfString>
-        </Votes>
-      </PollQuestionOfString>
-    </Questions>
-  </Poll>
-  <Poll id="5">
-    <Name>Schedule Preference</Name>
-    <Description>Morning or afternoon?</Description>
-    <ClosingDate>2026-09-01T00:00:00</ClosingDate>
-    <Questions>
-      <PollQuestionOfString id="1">
-        <QuestionText>Preferred time slot?</QuestionText>
-        <Options>
-          <string>Morning 9:00</string>
-          <string>Afternoon 14:00</string>
-        </Options>
-        <Votes>
-          <VoteOfString>
-            <ParticipantId>4</ParticipantId>
-            <Choice>Morning 9:00</Choice>
-          </VoteOfString>
-        </Votes>
-      </PollQuestionOfString>
-    </Questions>
-  </Poll>
-  <Poll id="6">
-    <Name>עייפות בע"מ</Name>
-    <ClosingDate>2026-02-07T09:11:00Z</ClosingDate>
-    <Questions>
-      <PollQuestionOfString id="1">
-        <QuestionText>עד כמה זה מעייף לעבוד בלילה?</QuestionText>
-        <Options>
-          <string>חחחחחחחח</string>
-          <string>חחחחפפפשששש</string>
-          <string>זה בסדר</string>
+          <string>טוב</string>
+          <string>עוד יותר טוב</string>
+          <string>רק טוב</string>
         </Options>
         <Votes />
       </PollQuestionOfString>

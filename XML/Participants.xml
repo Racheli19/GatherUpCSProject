@@ -1,67 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ArrayOfParticipant xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Participant id="1">
-    <Name>Malka</Name>
-    <Email>malkasalikova@gmail.com</Email>
-    <IsAttending>true</IsAttending>
-    <HasPaid>true</HasPaid>
-    <AmountContributed>150</AmountContributed>
-    <MailingPreferences>None</MailingPreferences>
-  </Participant>
-  <Participant id="2">
-    <Name>Shlomo</Name>
-    <Email>shlomosalikov@gmail.com</Email>
-    <IsAttending>true</IsAttending>
-    <HasPaid>true</HasPaid>
-    <AmountContributed>200</AmountContributed>
-    <MailingPreferences>None</MailingPreferences>
-  </Participant>
-  <Participant id="3">
-    <Name>Lea</Name>
-    <Email>leasalikov@gmail.com</Email>
-    <IsAttending xsi:nil="true" />
-    <HasPaid>false</HasPaid>
-    <AmountContributed>0</AmountContributed>
-    <MailingPreferences>None</MailingPreferences>
-  </Participant>
-  <Participant id="4">
-    <Name>Rachel Salikov</Name>
+    <Name>רבקה</Name>
     <Email>rachelsalikov@gmail.com</Email>
     <IsAttending>true</IsAttending>
     <HasPaid>true</HasPaid>
-    <AmountContributed>300</AmountContributed>
-    <MailingPreferences>ChangesEventDetails ManagerMessages newSurveys</MailingPreferences>
+    <AmountContributed>5</AmountContributed>
+    <MailingPreferences>ManagerMessages newSurveys</MailingPreferences>
   </Participant>
-  <Participant id="5">
-    <Name>Maya</Name>
-    <Email>mayasalikova@gmail.com</Email>
+  <Participant id="2">
+    <Name>אסתר</Name>
+    <Email>birthday40mami@gmail.com</Email>
     <IsAttending>true</IsAttending>
     <HasPaid>false</HasPaid>
     <AmountContributed>0</AmountContributed>
-    <MailingPreferences>ChangesEventDetails newSurveys</MailingPreferences>
-  </Participant>
-  <Participant id="6">
-    <Name>ציפי</Name>
-    <Email>tzipi9313@gmail.com</Email>
-    <IsAttending>true</IsAttending>
-    <HasPaid>true</HasPaid>
-    <AmountContributed>12</AmountContributed>
-    <MailingPreferences>ChangesEventDetails ManagerMessages newSurveys</MailingPreferences>
-  </Participant>
-  <Participant id="7">
-    <Name>שלמה</Name>
-    <Email>shlomosalikov@gmail.com</Email>
-    <IsAttending xsi:nil="true" />
-    <HasPaid>false</HasPaid>
-    <AmountContributed>0</AmountContributed>
-    <MailingPreferences>None</MailingPreferences>
-  </Participant>
-  <Participant id="8">
-    <Name>רבקה</Name>
-    <Email>tz313@gmail.com</Email>
-    <IsAttending xsi:nil="true" />
-    <HasPaid>false</HasPaid>
-    <AmountContributed>0</AmountContributed>
-    <MailingPreferences>None</MailingPreferences>
+    <MailingPreferences>ChangesEventDetails</MailingPreferences>
   </Participant>
 </ArrayOfParticipant>

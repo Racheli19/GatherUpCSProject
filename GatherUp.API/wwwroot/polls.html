@@ -207,7 +207,7 @@
     }
 
     async function createPoll() {
-        const blocks = document.querySelectorAll('.question-block');
+        const blocks = document.querySelectorAll('#questionsContainer .question-block');
         const questions = Array.from(blocks).map(b => ({
             questionText: b.querySelector('.q-text').value,
             options: b.querySelector('.q-options').value.split('\n').map(s => s.trim()).filter(Boolean)

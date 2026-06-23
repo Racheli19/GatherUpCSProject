@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ArrayOfEventManager xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <EventManager id="1">
-    <Name>Rachel Salikov</Name>
-    <Email>rachelsalikov@gmail.com</Email>
-  </EventManager>
-  <EventManager id="2">
-    <Name>Tzipi Bekerman</Name>
+    <Name>ציפי</Name>
     <Email>tzipi9313@gmail.com</Email>
   </EventManager>
-  <EventManager id="3">
-    <Name>Lea</Name>
-    <Email>leasalikov@gmail.com</Email>
+  <EventManager id="2">
+    <Name>רבקה</Name>
+    <Email>rachelsalikov@gmail.com</Email>
   </EventManager>
 </ArrayOfEventManager>

@@ -53,13 +53,12 @@ namespace GatherUp.BL.services
         }
 
 
-        // מסך 3f - תצוגת מצב פיננסי
         public FinancialSummary GetFinancialSummary(int eventId)
         {
             var ev = _eventRepo.GetById(eventId);
             var paidParticipants = GetPaidParticipants(eventId);
             var totalIncome = paidParticipants.Sum(p => p.AmountContributed);
-            var vendors = GetEventVendors(eventId);
+            var vendors = _vendorRepo.GetAll().Where(v => ev.SupplierIds.Any(id => id == v.Id)).ToList();
             var totalExpenses = vendors.Sum(v => v.AmountOwed);
 
             return new FinancialSummary(paidParticipants, totalIncome, vendors, totalExpenses, totalIncome - totalExpenses);
@@ -76,16 +75,6 @@ namespace GatherUp.BL.services
                 .Sum(v => v.AmountOwed);
         }
 
-        public IEnumerable<ReceiptSummary> GetReceiptReport(int eventId)
-        {
-            var ev = _eventRepo.GetById(eventId);
-            return _vendorRepo.GetAll()
-                .Where(v => ev.SupplierIds.Any(id => id == v.Id))
-                .SelectMany(v => v.Receipts)
-                .OrderByDescending(r => r.Date)
-                .Select(r => new ReceiptSummary(r.Id, r.Amount, r.Date));
-        }
-
         private IEnumerable<Participant> GetPaidParticipants(int eventId)
         {
             var ev = _eventRepo.GetById(eventId);
@@ -93,11 +82,5 @@ namespace GatherUp.BL.services
                 .Where(p => ev.ParticipantIds.Any(id => id == p.Id) && p.HasPaid);
         }
 
-        private IEnumerable<VendorAllocation> GetEventVendors(int eventId)
-        {
-            var ev = _eventRepo.GetById(eventId);
-            return _vendorRepo.GetAll()
-                .Where(v => ev.SupplierIds.Any(id => id == v.Id));
-        }
     }
 }

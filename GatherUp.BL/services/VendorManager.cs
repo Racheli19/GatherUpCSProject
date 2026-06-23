@@ -1,5 +1,6 @@
 using GatherUp.core.DO;
 using GatherUp.core.Interfaces;
+using GatherUp.BL.Results;
 
 namespace GatherUp.BL.services
 {
@@ -53,5 +54,18 @@ namespace GatherUp.BL.services
             return _vendorRepo.GetAll()
                 .Where(v => ev.SupplierIds.Any(id => id == v.Id));
         }
+
+        public IEnumerable<ReceiptSummary> GetReceiptReport(int eventId)
+        {
+            var ev = _eventRepo.GetById(eventId);
+            if (ev == null) throw new ArgumentException("Event not found");
+
+            return _vendorRepo.GetAll()
+                .Where(v => ev.SupplierIds.Any(id => id == v.Id))
+                .SelectMany(v => v.Receipts)
+                .OrderByDescending(r => r.Date)
+                .Select(r => new ReceiptSummary(r.Id, r.Amount, r.Date));
+        }
+        
     }
 }

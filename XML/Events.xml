@@ -1,62 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ArrayOfEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Event id="1">
-    <Name>End Of Year Party!!!!!!!!!!!!</Name>
-    <Date>2026-07-14T06:00:00Z</Date>
-    <Location>Tel Aviv:)</Location>
-    <Price>200</Price>
-    <ManagerId>1</ManagerId>
-    <HostId>1</HostId>
-    <ParticipantIds>
-      <int>1</int>
-      <int>2</int>
-      <int>3</int>
-      <int>6</int>
-    </ParticipantIds>
-    <SupplierIds>
-      <int>1</int>
-      <int>2</int>
-      <int>4</int>
-      <int>5</int>
-    </SupplierIds>
-    <PollIds>
-      <int>1</int>
-      <int>2</int>
-      <int>3</int>
-      <int>6</int>
-    </PollIds>
-  </Event>
-  <Event id="2">
-    <Name>Team Building Day</Name>
-    <Date>2026-09-10T00:00:00</Date>
-    <Location>Jerusalem</Location>
-    <Price>150</Price>
-    <ManagerId>2</ManagerId>
-    <HostId>1</HostId>
-    <ParticipantIds>
-      <int>4</int>
-      <int>5</int>
-      <int>8</int>
-    </ParticipantIds>
-    <SupplierIds>
-      <int>3</int>
-    </SupplierIds>
-    <PollIds>
-      <int>4</int>
-      <int>5</int>
-    </PollIds>
-  </Event>
-  <Event id="3">
-    <Name>מסיבת סיום C#!!!!!!!!!!!!!!!!!!x!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!</Name>
-    <Date>2027-02-03T05:11:00Z</Date>
-    <Location>המיטה</Location>
-    <Price>0</Price>
+    <Name>חתונה</Name>
+    <Date>2026-07-07T17:10:00Z</Date>
+    <Location>אולם</Location>
+    <Price>50</Price>
     <ManagerId>1</ManagerId>
     <HostId>0</HostId>
     <ParticipantIds>
-      <int>7</int>
+      <int>1</int>
+      <int>2</int>
     </ParticipantIds>
-    <SupplierIds />
-    <PollIds />
+    <SupplierIds>
+      <int>1</int>
+    </SupplierIds>
+    <PollIds>
+      <int>1</int>
+      <int>2</int>
+    </PollIds>
   </Event>
 </ArrayOfEvent>
