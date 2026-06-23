@@ -48,16 +48,7 @@ namespace GatherUp.BL.services
             ev.PollIds.Add(poll.Id);
             _eventRepo.Update(ev);
 
-            var manager = _managerRepo.GetById(ev.ManagerId);
-            var participants = _participantRepo.GetAll()
-                .Where(p => ev.ParticipantIds.Any(id => id == p.Id)
-                         && p.MailingPreferences.HasFlag(MailingPreferences.newSurveys));
-
-            foreach (var participant in participants)
-            {
-                var data = new EventNotificationData(ev.Id, ev.Name, participant.Id, participant.Name, participant.Email, manager.Email);
-                _notifier.RaisePollCreated(data);
-            }
+            _notifier.RaisePollCreated(eventId);
         }
 
         public void SubmitVote(int pollId, int questionId, int participantId, string choice)
@@ -102,7 +93,6 @@ namespace GatherUp.BL.services
 
         public Poll GetPoll(int pollId) => _pollRepo.GetById(pollId);
 
-        // מחזיר את הבחירה של משתמש ספציפי לכל שאלה
         public Dictionary<int, string?> GetUserVotes(int pollId, int userId)
         {
             var poll = _pollRepo.GetById(pollId);

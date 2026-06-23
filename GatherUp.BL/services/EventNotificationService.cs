@@ -38,11 +38,19 @@ namespace GatherUp.BL.services
                 $"Payment Received - {data.EventName}",
                 $"{data.ParticipantName} has made a payment.");
 
-        private void OnPollCreatedHandler(object sender, EventNotificationData data) =>
-            _emailService.SendEmail(
-                data.ParticipantEmail,
-                $"New Poll: {data.EventName}",
-                $"Hi {data.ParticipantName}, a new poll has been created for {data.EventName}. Please vote!");
+        private void OnPollCreatedHandler(object sender, int eventId)
+        {
+            var ev = _eventRepo.GetById(eventId);
+            _participantRepo.GetAll()
+                .Where(p => ev.ParticipantIds.Any(id => id == p.Id)
+                         && p.MailingPreferences.HasFlag(MailingPreferences.newSurveys))
+                .ToList()
+                .ForEach(p => _emailService.SendEmail(
+                    p.Email,
+                    $"New Poll: {ev.Name}",
+                    $"Hi {p.Name}, a new poll has been created for {ev.Name}. Please vote!"));
+        }
+
 
         private void OnPollAnsweredHandler(object sender, EventNotificationData data) =>
             _emailService.SendEmail(
