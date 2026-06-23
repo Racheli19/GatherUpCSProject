@@ -53,6 +53,9 @@ namespace GatherUp.BL.services
         public IEnumerable<Event> GetEventsByManager(int managerId) =>
             _eventRepo.GetAll().Where(e => e.ManagerId == managerId);
 
+        public IEnumerable<Event> GetEventsByParticipant(int participantId) =>
+            _eventRepo.GetAll().Where(e => e.ParticipantIds.Contains(participantId));
+
         // מסך 3g - שליחת הודעה ישירה מהמנהל למשתתפים שביקשו
         public void SendMessageToParticipants(int eventId, string subject, string message)
         {

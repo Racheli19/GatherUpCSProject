@@ -6,7 +6,7 @@
     <IsAttending>true</IsAttending>
     <HasPaid>true</HasPaid>
     <AmountContributed>150</AmountContributed>
-    <MailingPreferences>ChangesEventDetails ManagerMessages newSurveys</MailingPreferences>
+    <MailingPreferences>None</MailingPreferences>
   </Participant>
   <Participant id="2">
     <Name>Shlomo</Name>
@@ -14,7 +14,7 @@
     <IsAttending>true</IsAttending>
     <HasPaid>true</HasPaid>
     <AmountContributed>200</AmountContributed>
-    <MailingPreferences>ChangesEventDetails</MailingPreferences>
+    <MailingPreferences>None</MailingPreferences>
   </Participant>
   <Participant id="3">
     <Name>Lea</Name>
@@ -22,7 +22,7 @@
     <IsAttending xsi:nil="true" />
     <HasPaid>false</HasPaid>
     <AmountContributed>0</AmountContributed>
-    <MailingPreferences>ChangesEventDetails ManagerMessages</MailingPreferences>
+    <MailingPreferences>None</MailingPreferences>
   </Participant>
   <Participant id="4">
     <Name>Rachel Salikov</Name>
@@ -45,7 +45,15 @@
     <Email>tzipi9313@gmail.com</Email>
     <IsAttending>true</IsAttending>
     <HasPaid>true</HasPaid>
-    <AmountContributed>1</AmountContributed>
+    <AmountContributed>12</AmountContributed>
     <MailingPreferences>ChangesEventDetails ManagerMessages newSurveys</MailingPreferences>
+  </Participant>
+  <Participant id="7">
+    <Name>שלמה</Name>
+    <Email>shlomosalikov@gmail.com</Email>
+    <IsAttending xsi:nil="true" />
+    <HasPaid>false</HasPaid>
+    <AmountContributed>0</AmountContributed>
+    <MailingPreferences>None</MailingPreferences>
   </Participant>
 </ArrayOfParticipant>

@@ -8,4 +8,8 @@
     <Name>Tzipi Bekerman</Name>
     <Email>tzipi9313@gmail.com</Email>
   </EventManager>
+  <EventManager id="3">
+    <Name>Lea</Name>
+    <Email>leasalikov@gmail.com</Email>
+  </EventManager>
 </ArrayOfEventManager>

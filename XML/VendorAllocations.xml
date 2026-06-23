@@ -47,4 +47,10 @@
     <HasReceipt>false</HasReceipt>
     <Receipts />
   </VendorAllocation>
+  <VendorAllocation id="5">
+    <Name>יעל</Name>
+    <AmountOwed>1222</AmountOwed>
+    <HasReceipt>false</HasReceipt>
+    <Receipts />
+  </VendorAllocation>
 </ArrayOfVendorAllocation>

@@ -38,7 +38,11 @@
         <button class="secondary" onclick="document.getElementById('createForm').style.display='none'">ביטול</button>
     </div>
 
-    <div id="eventsList" class="grid"></div>
+    <h3 style="margin:16px 0 8px">אירועים שאני מנהל/ת</h3>
+    <div id="managedEvents" class="grid"></div>
+
+    <h3 style="margin:24px 0 8px">אירועים שאני משתתף/ת בהם</h3>
+    <div id="participatingEvents" class="grid"></div>
 </div>
 
 <script>
@@ -46,11 +50,10 @@
     const token = localStorage.getItem('token');
     const userId = localStorage.getItem('userId');
     const userName = localStorage.getItem('userName');
-    const userRole = localStorage.getItem('userRole');
 
     if (!token) window.location.href = 'index.html';
 
-    document.getElementById('welcomeMsg').textContent = `שלום, ${userName} (${userRole === 'Manager' ? 'מנהל' : 'מארח'})`;
+    document.getElementById('welcomeMsg').textContent = `שלום, ${userName}`;
 
     async function authFetch(url, options = {}) {
         return fetch(url, {
@@ -59,40 +62,60 @@
         });
     }
 
-    async function loadHosts() {
-        const res = await fetch(`${API}/api/person/hosts`);
-        const hosts = await res.json();
-        const sel = document.getElementById('newHost');
-        sel.innerHTML = '<option value="0">-- ללא מארח --</option>' +
-            hosts.map(h => `<option value="${h.id}">${h.name}</option>`).join('');
-    }
-
-    async function loadEvents() {
-        const res = await authFetch(`${API}/api/events/by-manager/${userId}`);
-        const events = await res.json();
-        const container = document.getElementById('eventsList');
-
-        if (!events.length) {
-            container.innerHTML = '<p style="color:#888">אין אירועים עדיין</p>';
-            return;
-        }
-
-        container.innerHTML = events.map(e => `
+    function renderEventCard(e, isManager) {
+        return `
             <div class="event-card">
-                <div onclick="window.location.href='event.html?id=${e.id}'">
+                <div onclick="window.location.href='event.html?id=${e.id}'" style="cursor:pointer">
                     <h3>${e.name}</h3>
                     <p>📅 ${new Date(e.date).toLocaleDateString('he-IL')}</p>
                     <p>📍 ${e.location}</p>
                     <p>💰 ₪${e.price} לאדם</p>
                     <p>👥 ${e.participantIds?.length || 0} משתתפים</p>
                 </div>
-                <div style="margin-top:12px;display:flex;gap:8px">
+                <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
                     <button onclick="window.location.href='event.html?id=${e.id}'">פתח</button>
-                    <button class="secondary" onclick="window.location.href='financial.html?eventId=${e.id}'">💰 פיננסי</button>
-                    <button class="secondary" onclick="window.location.href='polls.html?eventId=${e.id}'">📊 סקרים</button>
+                    ${isManager ? `
+                        <button class="secondary" onclick="window.location.href='financial.html?eventId=${e.id}'">💰 פיננסי</button>
+                        <button class="secondary" onclick="window.location.href='polls.html?eventId=${e.id}'">📊 סקרים</button>
+                    ` : `
+                        <button class="secondary" onclick="window.location.href='participant.html?eventId=${e.id}&participantId=${userId}'">הצביעה והגעה</button>
+                    `}
                 </div>
             </div>
-        `).join('');
+        `;
+    }
+
+    async function loadEvents() {
+        const [managedRes, participatingRes] = await Promise.all([
+            fetch(`${API}/api/events/by-manager/${userId}`),
+            fetch(`${API}/api/events/by-participant/${userId}`)
+        ]);
+
+        const managed = await managedRes.json();
+        const participating = await participatingRes.json();
+
+        const managedContainer = document.getElementById('managedEvents');
+        const participatingContainer = document.getElementById('participatingEvents');
+
+        managedContainer.innerHTML = managed.length
+            ? managed.map(e => renderEventCard(e, true)).join('')
+            : '<p style="color:#888">לא יצרת אירועים עדיין</p>';
+
+        // סנן אירועים שהמשתמש גם מנהל וגם משתתף בהם
+        const managedIds = new Set(managed.map(e => e.id));
+        const onlyParticipating = participating.filter(e => !managedIds.has(e.id));
+
+        participatingContainer.innerHTML = onlyParticipating.length
+            ? onlyParticipating.map(e => renderEventCard(e, false)).join('')
+            : '<p style="color:#888">אינך משתתף/ת באירועים נוספים</p>';
+    }
+
+    async function loadHosts() {
+        const res = await fetch(`${API}/api/person/hosts`);
+        const hosts = await res.json();
+        const sel = document.getElementById('newHost');
+        sel.innerHTML = '<option value="0">-- ללא מארח --</option>' +
+            hosts.map(h => `<option value="${h.id}">${h.name}</option>`).join('');
     }
 
     async function submitCreateEvent() {
@@ -111,7 +134,6 @@
         };
 
         const res = await authFetch(`${API}/api/events`, { method: 'POST', body: JSON.stringify(body) });
-
         if (res.ok) {
             document.getElementById('createForm').style.display = 'none';
             loadEvents();
@@ -126,10 +148,7 @@
         loadHosts();
     }
 
-    function logout() {
-        localStorage.clear();
-        window.location.href = 'index.html';
-    }
+    function logout() { localStorage.clear(); window.location.href = 'index.html'; }
 
     loadEvents();
 </script>

@@ -43,7 +43,8 @@ namespace GatherUp.API.Controllers
         public IActionResult SubmitVote(int pollId, [FromBody] VoteRequest request)
         {
             var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            _pollManager.SubmitVote(pollId, request.QuestionId, userId, request.Choice);
+            var voterId = request.ParticipantId ?? userId;
+            _pollManager.SubmitVote(pollId, request.QuestionId, voterId, request.Choice);
             return NoContent();
         }
 
@@ -56,8 +57,39 @@ namespace GatherUp.API.Controllers
             return Ok(results);
         }
 
+        // מידע בסיסי על סקר כולל תאריך סגירה
+        [AllowAnonymous]
+        [HttpGet("{pollId}")]
+        public IActionResult GetPoll(int pollId)
+        {
+            var poll = _pollManager.GetPoll(pollId);
+            return Ok(new {
+                poll.Id,
+                poll.Name,
+                poll.ClosingDate,
+                poll.IsOpen,
+                Questions = poll.Questions.Select(q => new { q.Id, q.QuestionText, q.Options })
+            });
+        }
+
+        // הבחירות של משתמש ספציפי בסקר
+        [HttpGet("{pollId}/my-votes")]
+        public IActionResult GetMyVotes(int pollId, [FromQuery] int? asParticipant)
+        {
+            var userId = asParticipant ?? int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            try
+            {
+                var votes = _pollManager.GetUserVotes(pollId, userId);
+                return Ok(votes);
+            }
+            catch
+            {
+                return Ok(new Dictionary<int, string?>());
+            }
+        }
+
         public record QuestionDto(string QuestionText, List<string> Options);
         public record CreatePollRequest(string Name, DateTime ClosingDate, List<QuestionDto> Questions);
-        public record VoteRequest(int QuestionId, string Choice);
+        public record VoteRequest(int QuestionId, string Choice, int? ParticipantId);
     }
 }

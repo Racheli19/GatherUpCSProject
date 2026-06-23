@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <title>GatherUp — אירוע</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .poll-option .bar-bg { background: #eee; border-radius: 6px; height: 10px; margin-top: 4px; }
+        .poll-option .bar-fill { background: #1a73e8; height: 10px; border-radius: 6px; }
+        .vote-btn { margin: 4px 4px 0 0; padding: 6px 16px; font-size: 0.9rem; }
+        .vote-btn.selected { background: #1557b0; outline: 3px solid #1a73e8; }
+        .question-block { border: 1px solid #eee; border-radius: 8px; padding: 16px; margin: 12px 0; }
+        .winner-badge { background: #fff8e1; color: #f57f17; padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; font-weight: 600; display: inline-block; margin-top: 8px; }
+        .current-vote { color: #2e7d32; font-size: 0.85rem; margin-top: 8px; }
+    </style>
 </head>
 <body>
 
@@ -17,10 +26,8 @@
 
 <div class="container">
 
-    <!-- פרטי אירוע -->
     <div class="card" id="eventDetails"></div>
 
-    <!-- אישור הגעה -->
     <div class="card">
         <h2>✅ אישור הגעה</h2>
         <div id="rsvpMsg"></div>
@@ -29,17 +36,15 @@
         <button class="danger" onclick="rsvp(false)">אני לא מגיע/ה ✗</button>
     </div>
 
-    <!-- העדפות דיוור -->
     <div class="card">
         <h2>📬 העדפות דיוור</h2>
         <div id="mailingMsg"></div>
-        <label><input type="checkbox" id="pref1" value="1"> עדכונים על שינויי האירוע</label><br><br>
-        <label><input type="checkbox" id="pref2" value="2"> הודעות מהמארגן</label><br><br>
-        <label><input type="checkbox" id="pref4" value="4"> סקרים חדשים</label><br><br>
+        <label><input type="checkbox" id="pref1"> עדכונים על שינויי האירוע</label><br><br>
+        <label><input type="checkbox" id="pref2"> הודעות מהמארגן</label><br><br>
+        <label><input type="checkbox" id="pref4"> סקרים חדשים</label><br><br>
         <button onclick="saveMailingPrefs()">שמור העדפות</button>
     </div>
 
-    <!-- סקרים -->
     <div class="card">
         <h2>📊 סקרים</h2>
         <div id="pollsList"><p style="color:#888">טוען סקרים...</p></div>
@@ -78,7 +83,6 @@
             <p>📍 ${e.location}</p>
             <p>💰 ₪${e.price} לאדם</p>
         `;
-
         loadPolls(e.pollIds || []);
     }
 
@@ -95,7 +99,6 @@
             '<span class="badge gray">טרם אישרת</span>'
         }`;
 
-        // העדפות דיוור
         const prefs = me.mailingPreferences;
         document.getElementById('pref1').checked = (prefs & 1) !== 0;
         document.getElementById('pref2').checked = (prefs & 2) !== 0;
@@ -106,12 +109,10 @@
         const res = await authFetch(`${API}/api/participants/${participantId}/rsvp`, {
             method: 'PUT', body: JSON.stringify({ isAttending })
         });
-        if (res.ok || res.status === 204) {
-            document.getElementById('rsvpMsg').innerHTML = '<div class="msg success">עודכן בהצלחה</div>';
-            loadParticipantStatus();
-        } else {
-            document.getElementById('rsvpMsg').innerHTML = '<div class="msg error">שגיאה בעדכון</div>';
-        }
+        document.getElementById('rsvpMsg').innerHTML = (res.ok || res.status === 204)
+            ? '<div class="msg success">עודכן בהצלחה</div>'
+            : '<div class="msg error">שגיאה בעדכון</div>';
+        if (res.ok || res.status === 204) loadParticipantStatus();
     }
 
     async function saveMailingPrefs() {
@@ -119,7 +120,6 @@
             (document.getElementById('pref1').checked ? 1 : 0) +
             (document.getElementById('pref2').checked ? 2 : 0) +
             (document.getElementById('pref4').checked ? 4 : 0);
-
         const res = await authFetch(`${API}/api/participants/${participantId}/mailing-preferences`, {
             method: 'PUT', body: JSON.stringify(prefs)
         });
@@ -134,38 +134,90 @@
         container.innerHTML = '';
 
         for (const pollId of pollIds) {
-            const res = await fetch(`${API}/api/polls/${pollId}/results`);
-            const questions = await res.json();
+            const [infoRes, myVotesRes] = await Promise.all([
+                fetch(`${API}/api/polls/${pollId}`),
+                authFetch(`${API}/api/polls/${pollId}/my-votes?asParticipant=${participantId}`)
+            ]);
+            const info = await infoRes.json();
+            const myVotes = myVotesRes.ok ? await myVotesRes.json() : {};
+
+            let results = null;
+            if (!info.isOpen) {
+                const resultsRes = await fetch(`${API}/api/polls/${pollId}/results`);
+                results = await resultsRes.json();
+            }
+
             const card = document.createElement('div');
-            card.style.marginBottom = '16px';
+            card.className = 'card';
+            const statusBadge = info.isOpen
+                ? '<span class="badge green">פתוח להצבעה</span>'
+                : '<span class="badge gray">סגור</span>';
+
             card.innerHTML = `
-                <h3>סקר #${pollId}</h3>
-                ${questions.map(q => `
-                    <div style="margin-top:16px;border-top:1px solid #eee;padding-top:12px">
-                        <p><strong>${q.questionText}</strong></p>
-                        ${Object.entries(q.percentages).map(([opt, pct]) => `
-                            <div style="margin:6px 0">
-                                <button onclick="vote(${pollId}, ${q.questionId}, '${opt}')" class="secondary">${opt}</button>
-                                <div style="background:#eee;border-radius:4px;height:8px;margin-top:4px">
-                                    <div style="background:#1a73e8;width:${pct.toFixed(0)}%;height:8px;border-radius:4px"></div>
-                                </div>
-                                <small style="color:#888">${pct.toFixed(1)}%</small>
-                            </div>
-                        `).join('')}
-                        <p style="color:#888;font-size:0.85rem;margin-top:6px">🏆 מוביל: <strong>${q.winner}</strong></p>
-                    </div>
-                `).join('')}
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                    <h3 style="margin:0">${info.name}</h3>
+                    ${statusBadge}
+                </div>
+                <p style="color:#888;font-size:0.85rem;margin-bottom:12px">⏰ סגירה: ${new Date(info.closingDate).toLocaleDateString('he-IL')}</p>
+                ${info.isOpen
+                    ? renderVoting(pollId, info.questions, myVotes)
+                    : renderResults(results)
+                }
             `;
             container.appendChild(card);
         }
     }
 
+    function renderVoting(pollId, questions, myVotes) {
+        if (!questions?.length) return '<p style="color:#aaa">אין שאלות</p>';
+        return questions.map((q, i) => {
+            const currentVote = myVotes[String(q.id)];
+            const btns = q.options.map(opt => `
+                <button class="secondary vote-btn ${currentVote === opt ? 'selected' : ''}"
+                    onclick="vote(${pollId}, ${q.id}, '${opt}')">
+                    ${opt}${currentVote === opt ? ' ✓' : ''}
+                </button>
+            `).join('');
+            const hint = currentVote
+                ? `<p class="current-vote">✅ בחרת: <strong>${currentVote}</strong> — לחץ אחרת לשינוי</p>`
+                : `<p style="color:#aaa;font-size:0.85rem">טרם הצבעת</p>`;
+            return `
+                <div class="question-block">
+                    <p style="font-weight:600;margin-bottom:10px">${i + 1}. ${q.questionText}</p>
+                    ${btns}
+                    ${hint}
+                </div>`;
+        }).join('');
+    }
+
+    function renderResults(results) {
+        if (!results?.length) return '<p style="color:#aaa">אין תוצאות</p>';
+        return results.map((q, i) => `
+            <div class="question-block">
+                <p style="font-weight:600;margin-bottom:10px">${i + 1}. ${q.questionText}</p>
+                ${Object.entries(q.percentages).map(([opt, pct]) => `
+                    <div class="poll-option" style="margin:8px 0">
+                        <div style="display:flex;justify-content:space-between;font-size:0.9rem">
+                            <span>${opt}</span>
+                            <span style="color:#1a73e8;font-weight:600">${pct.toFixed(0)}%</span>
+                        </div>
+                        <div class="bar-bg"><div class="bar-fill" style="width:${pct.toFixed(0)}%"></div></div>
+                    </div>
+                `).join('')}
+                <span class="winner-badge">🏆 ${q.winner}</span>
+            </div>
+        `).join('');
+    }
+
     async function vote(pollId, questionId, choice) {
         const res = await authFetch(`${API}/api/polls/${pollId}/vote`, {
-            method: 'POST', body: JSON.stringify({ questionId, choice })
+            method: 'POST', body: JSON.stringify({ questionId, choice, participantId: parseInt(participantId) })
         });
-        if (res.ok || res.status === 204) loadEvent();
-        else alert('שגיאה בהצבעה');
+        if (res.ok || res.status === 204) {
+            const evRes = await fetch(`${API}/api/events/${eventId}`);
+            const ev = await evRes.json();
+            loadPolls(ev.pollIds || []);
+        } else alert('שגיאה בהצבעה');
     }
 
     function logout() { localStorage.clear(); window.location.href = 'index.html'; }

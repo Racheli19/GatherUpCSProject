@@ -76,5 +76,17 @@ namespace GatherUp.BL.services
                 return new PollQuestionResult(q.Id, q.QuestionText, percentages, winner);
             }).ToList();
         }
+
+        public Poll GetPoll(int pollId) => _pollRepo.GetById(pollId);
+
+        // מחזיר את הבחירה של משתמש ספציפי לכל שאלה
+        public Dictionary<int, string?> GetUserVotes(int pollId, int userId)
+        {
+            var poll = _pollRepo.GetById(pollId);
+            return poll.Questions.ToDictionary(
+                q => q.Id,
+                q => q.Votes.FirstOrDefault(v => v.ParticipantId == userId)?.Choice
+            );
+        }
     }
 }

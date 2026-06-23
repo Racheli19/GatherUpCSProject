@@ -36,8 +36,16 @@ namespace GatherUp.API.Controllers
             return Ok(events);
         }
 
-        // יצירת אירוע - רק מנהל
-        [Authorize(Roles = "Manager")]
+        // אירועים שמשתמש משתתף בהם
+        [AllowAnonymous]
+        [HttpGet("by-participant/{participantId}")]
+        public IActionResult GetEventsByParticipant(int participantId)
+        {
+            var events = _eventManagerService.GetEventsByParticipant(participantId);
+            return Ok(events);
+        }
+
+        // יצירת אירוע - כל משתמש מחובר
         [HttpPost]
         public IActionResult CreateEvent([FromBody] Event newEvent)
         {

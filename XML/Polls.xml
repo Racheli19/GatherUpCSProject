@@ -23,7 +23,7 @@
           </VoteOfString>
           <VoteOfString>
             <ParticipantId>3</ParticipantId>
-            <Choice>2026-07-20</Choice>
+            <Choice>Jerusalem</Choice>
           </VoteOfString>
         </Votes>
       </PollQuestionOfString>
@@ -68,6 +68,10 @@
           <VoteOfString>
             <ParticipantId>2</ParticipantId>
             <Choice>Satisfied</Choice>
+          </VoteOfString>
+          <VoteOfString>
+            <ParticipantId>3</ParticipantId>
+            <Choice>No</Choice>
           </VoteOfString>
         </Votes>
       </PollQuestionOfString>
@@ -119,7 +123,12 @@
           <string>Gluten</string>
           <string>Dairy</string>
         </Options>
-        <Votes />
+        <Votes>
+          <VoteOfString>
+            <ParticipantId>3</ParticipantId>
+            <Choice>Gluten</Choice>
+          </VoteOfString>
+        </Votes>
       </PollQuestionOfString>
     </Questions>
   </Poll>

@@ -20,10 +20,11 @@
         <p>מערכת ניהול אירועים</p>
     </div>
     <div id="msg"></div>
+    <label>שם</label>
+    <input type="text" id="name" placeholder="שם מלא">
     <label>אימייל</label>
     <input type="email" id="email" placeholder="your@email.com">
-
-    <button onclick="login()">כניסה</button>
+    <button onclick="login()">כניסה / הרשמה</button>
 </div>
 
 <script>
@@ -31,20 +32,21 @@
 
     async function login() {
         const email = document.getElementById('email').value.trim();
+        const name = document.getElementById('name').value.trim();
         if (!email) return showMsg('נא להזין אימייל', 'error');
 
         const res = await fetch(`${API}/api/auth/login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password: '' })
+            body: JSON.stringify({ email, password: '', name })
         });
 
-        if (!res.ok) return showMsg('אימייל לא נמצא במערכת', 'error');
+        if (!res.ok) return showMsg('שגיאה בהתחברות', 'error');
 
         const data = await res.json();
         localStorage.setItem('token', data.token);
+        localStorage.setItem('managerId', data.managerId);
 
-        // פענוח תפקיד מהטוקן
         const payload = JSON.parse(atob(data.token.split('.')[1]));
         localStorage.setItem('userId', payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier']);
         localStorage.setItem('userName', payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name']);
@@ -57,7 +59,6 @@
         document.getElementById('msg').innerHTML = `<div class="msg ${type}">${text}</div>`;
     }
 
-    // אם כבר מחובר
     if (localStorage.getItem('token')) window.location.href = 'dashboard.html';
 </script>
 </body>
