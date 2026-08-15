@@ -13,8 +13,12 @@
         </Options>
         <Votes>
           <VoteOfString>
+            <ParticipantId>1</ParticipantId>
+            <Choice>חולצה</Choice>
+          </VoteOfString>
+          <VoteOfString>
             <ParticipantId>2</ParticipantId>
-            <Choice>פיגמה</Choice>
+            <Choice>שמלה</Choice>
           </VoteOfString>
         </Votes>
       </PollQuestionOfString>
@@ -36,7 +40,36 @@
           <string>עוד יותר טוב</string>
           <string>רק טוב</string>
         </Options>
-        <Votes />
+        <Votes>
+          <VoteOfString>
+            <ParticipantId>1</ParticipantId>
+            <Choice>עוד יותר טוב</Choice>
+          </VoteOfString>
+          <VoteOfString>
+            <ParticipantId>2</ParticipantId>
+            <Choice>רק טוב</Choice>
+          </VoteOfString>
+        </Votes>
+      </PollQuestionOfString>
+    </Questions>
+  </Poll>
+  <Poll id="3">
+    <Name>עייפות בע"מ</Name>
+    <ClosingDate>2026-06-24T19:18:00Z</ClosingDate>
+    <Questions>
+      <PollQuestionOfString id="1">
+        <QuestionText>עד כמה זה מעייף לעבוד בלילה?</QuestionText>
+        <Options>
+          <string>2</string>
+          <string>100</string>
+          <string>10000000</string>
+        </Options>
+        <Votes>
+          <VoteOfString>
+            <ParticipantId>2</ParticipantId>
+            <Choice>100</Choice>
+          </VoteOfString>
+        </Votes>
       </PollQuestionOfString>
     </Questions>
   </Poll>

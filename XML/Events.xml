@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ArrayOfEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Event id="1">
-    <Name>חתונה</Name>
-    <Date>2026-07-07T17:10:00Z</Date>
+    <Name>חתונה!</Name>
+    <Date>2026-07-07T11:10:00Z</Date>
     <Location>אולם</Location>
     <Price>50</Price>
     <ManagerId>1</ManagerId>
@@ -13,10 +13,40 @@
     </ParticipantIds>
     <SupplierIds>
       <int>1</int>
+      <int>3</int>
     </SupplierIds>
     <PollIds>
       <int>1</int>
       <int>2</int>
     </PollIds>
+  </Event>
+  <Event id="2">
+    <Name>מסיבת סיום C#</Name>
+    <Date>2026-06-24T19:17:00Z</Date>
+    <Location>המיטה</Location>
+    <Price>0</Price>
+    <ManagerId>2</ManagerId>
+    <HostId>0</HostId>
+    <ParticipantIds>
+      <int>3</int>
+      <int>4</int>
+    </ParticipantIds>
+    <SupplierIds>
+      <int>2</int>
+    </SupplierIds>
+    <PollIds>
+      <int>3</int>
+    </PollIds>
+  </Event>
+  <Event id="3">
+    <Name>יום הולדת</Name>
+    <Date>2026-06-30T19:26:00Z</Date>
+    <Location>בבית</Location>
+    <Price>100</Price>
+    <ManagerId>2</ManagerId>
+    <HostId>0</HostId>
+    <ParticipantIds />
+    <SupplierIds />
+    <PollIds />
   </Event>
 </ArrayOfEvent>

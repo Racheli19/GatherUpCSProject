@@ -6,4 +6,16 @@
     <HasReceipt>false</HasReceipt>
     <Receipts />
   </VendorAllocation>
+  <VendorAllocation id="2">
+    <Name>יעל</Name>
+    <AmountOwed>1245</AmountOwed>
+    <HasReceipt>false</HasReceipt>
+    <Receipts />
+  </VendorAllocation>
+  <VendorAllocation id="3">
+    <Name>מישהו</Name>
+    <AmountOwed>111</AmountOwed>
+    <HasReceipt>false</HasReceipt>
+    <Receipts />
+  </VendorAllocation>
 </ArrayOfVendorAllocation>

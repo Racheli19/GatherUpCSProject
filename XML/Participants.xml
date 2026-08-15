@@ -16,4 +16,20 @@
     <AmountContributed>0</AmountContributed>
     <MailingPreferences>ChangesEventDetails</MailingPreferences>
   </Participant>
+  <Participant id="3">
+    <Name>ציפי</Name>
+    <Email>tzipi9313@gmail.com</Email>
+    <IsAttending xsi:nil="true" />
+    <HasPaid>true</HasPaid>
+    <AmountContributed>1</AmountContributed>
+    <MailingPreferences>None</MailingPreferences>
+  </Participant>
+  <Participant id="4">
+    <Name>לאה</Name>
+    <Email>leasalikov@gmail.com</Email>
+    <IsAttending xsi:nil="true" />
+    <HasPaid>true</HasPaid>
+    <AmountContributed>1</AmountContributed>
+    <MailingPreferences>ManagerMessages</MailingPreferences>
+  </Participant>
 </ArrayOfParticipant>
